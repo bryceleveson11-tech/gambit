@@ -266,7 +266,7 @@ function openSettings() {
       </div>
       <div class="settings-danger">
         <button class="link-button danger-link" id="resetProgress" type="button">${icon('trash', 16)} Reset all local progress</button>
-        <span>Games, ratings and solved puzzles are stored only in this browser.</span>
+        <span>Games, ratings, puzzles, custom pieces, loadouts and photos are stored only in this browser on this device. They are not uploaded or synced to another device.</span>
       </div>
       <div class="modal-actions">
         <button class="btn btn-ghost" data-settings-action="cancel" type="button">Cancel</button>
@@ -364,7 +364,7 @@ function onboarding() {
         <button class="btn btn-ghost" id="skipOnboarding" type="button">Calibrate later</button>
         <button class="btn btn-primary" id="finishOnboarding" type="button">Start training</button>
       </div>
-      <p class="onboarding-footnote">No account. No upload. Everything stays in your browser and against local Stockfish.</p>
+      <p class="onboarding-footnote">No account, no upload, no sync. Everything stays in this browser on this device.</p>
     </div>`,
     {
       className: 'modal-onboarding',

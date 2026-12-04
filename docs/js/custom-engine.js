@@ -191,6 +191,33 @@ export class CustomGame {
     return false;
   }
 
+  attackersOf(square, byColor) {
+    if (square < 0) return [];
+    const attackers = [];
+    for (let index = 0; index < 64; index += 1) {
+      const piece = this.board[index];
+      if (!piece || piece.color !== byColor) continue;
+      if (this.#attackSquares(index, piece).includes(square)) {
+        attackers.push({ index, piece: { ...piece } });
+      }
+    }
+    return attackers;
+  }
+
+  checkingPieces(color = this.turn) {
+    const kingIndexes = this.findKings(color);
+    const checking = [];
+    const seen = new Set();
+    for (const kingIndex of kingIndexes) {
+      for (const attacker of this.attackersOf(kingIndex, oppositeColor(color))) {
+        if (seen.has(attacker.index)) continue;
+        seen.add(attacker.index);
+        checking.push({ ...attacker, kingIndex });
+      }
+    }
+    return { checking, kingIndexes };
+  }
+
   inCheck(color = this.turn) {
     return this.findKings(color).some((king) => this.isAttacked(king, oppositeColor(color)));
   }
@@ -448,10 +475,17 @@ export function validatePosition(board, turn, definitions) {
     return { ok: false, error: 'The side that is not to move cannot already be in check.' };
   }
   if (game.legalMoves().length === 0) {
-    return {
-      ok: false,
-      error: game.inCheck(turn) ? 'The side to move is already checkmated.' : 'The side to move has no legal moves.',
-    };
+    if (game.inCheck(turn)) {
+      const { checking, kingIndexes } = game.checkingPieces(turn);
+      return {
+        ok: false,
+        reason: 'checkmate',
+        error: 'The side to move is already checkmated. Remove the highlighted checking pieces or adjust the board.',
+        checkingPieces: checking,
+        kingIndexes,
+      };
+    }
+    return { ok: false, error: 'The side to move has no legal moves.' };
   }
   return { ok: true, game };
 }

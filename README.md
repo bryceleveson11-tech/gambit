@@ -10,7 +10,9 @@ including Stockfish, which runs as WebAssembly inside the browser. There is also
 a local Node build and a native macOS app.
 
 The public app needs no account, server, or installation. Player data stays in
-the browser.
+the browser. Every browser/device gets its own independent profile, rating,
+games, puzzle progress, custom pieces, loadouts and photos — nothing is
+uploaded or synced between devices.
 
 ## What is inside
 
@@ -41,7 +43,8 @@ the browser.
 
 - Open **Custom** in the sidebar to build any starting position with the standard pieces or your own inventions.
 - The board editor supports placing individual pieces, clearing squares, quick presets, and saving/loading loadouts.
-- Kings are optional. A side with a king can win by checkmate; a side without one is never in check and loses when its last piece is captured. Loadouts need at least one piece per side and cannot start with the side to move already checkmated (or the other side already in check).
+- Kings are optional. A side with a king can win by checkmate; a side without one is never in check and loses when its last piece is captured. Loadouts need at least one piece per side and cannot start with the other side already in check.
+- If the starting position is already checkmate, the editor highlights the checking piece(s), asks whether to remove them, and then lets you continue editing.
 - Create custom pieces with two uploaded sprites (light and dark), a paintable attack pattern, an optional jump-over-pieces rule, and a bot value.
 - Sprites larger than the 192 px tile are shrunk automatically. Small sprites can be enlarged to fill the tile. A **Remove background** option flood-fills a solid background colour from the edges and makes it transparent.
 - Custom matches use a small local custom-rules engine: no castling, no en passant, pawns promote to queens, and no Stockfish review or rating changes.
@@ -72,6 +75,14 @@ the browser.
 ### Progress
 
 - Rating journey, result record, accuracy trend, move-quality patterns, puzzle set progress, and a suggested next training block.
+
+### Where data lives
+
+All player data — profile and rating, saved games, puzzle progress, custom
+pieces, loadouts and photos — is stored in the browser's local storage on that
+device. There are no accounts and no server-side profiles. Opening Gambit on a
+second device or in another browser starts a separate, empty training profile;
+clearing site data removes that device's data permanently.
 
 ## Run it
 

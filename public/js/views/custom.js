@@ -100,6 +100,7 @@ function boardHTML(board, definitions, options = {}) {
     targets = new Map(),
     lastMove = null,
     checkSquare = -1,
+    matingSquares = null,
     id = '',
   } = options;
   const order = orderedSquares(orientation);
@@ -111,6 +112,7 @@ function boardHTML(board, definitions, options = {}) {
     if (selected === index) classes.push('selected');
     if (lastMove && (lastMove.from === index || lastMove.to === index)) classes.push('last-move');
     if (checkSquare === index) classes.push('in-check');
+    if (matingSquares?.has?.(index)) classes.push('is-mating');
     if (targets.has(index)) {
       classes.push('legal-move');
       if (targets.get(index).captured) classes.push('legal-capture');
@@ -354,6 +356,8 @@ export function mountCustom(root) {
   let palette = { type: 'q', customId: null };
   let eraser = false;
   let setupError = '';
+  let mateHighlight = null;
+  let matePromptOpen = false;
   let loadoutName = '';
   let activeLoadoutId = null;
   let game = null;
@@ -371,6 +375,10 @@ export function mountCustom(root) {
   if (!Array.isArray(loadouts)) loadouts = [];
 
   const definitions = () => Object.fromEntries(customPieces.map((piece) => [piece.id, piece]));
+
+  function clearMateHighlight() {
+    mateHighlight = null;
+  }
 
   function soundEnabled() {
     return getProfile().settings.sound;
@@ -426,6 +434,7 @@ export function mountCustom(root) {
       }
     }
     setupError = '';
+    clearMateHighlight();
     renderSetup();
   }
 
@@ -510,11 +519,15 @@ export function mountCustom(root) {
               </div>
               <div class="board-frame custom-editor-frame">
                 <div class="board-surface">
-                  ${boardHTML(board, defs, { id: 'customEditorBoard' })}
+                  ${boardHTML(board, defs, {
+                    id: 'customEditorBoard',
+                    matingSquares: mateHighlight?.squares || null,
+                    checkSquare: mateHighlight?.kingIndex ?? -1,
+                  })}
                 </div>
               </div>
               <div class="custom-board-footer">
-                <span>${icon('info', 13)} Click a palette piece, then place it. Right-click removes.</span>
+                <span>${icon('info', 13)} ${mateHighlight ? 'The pieces delivering checkmate are highlighted in red.' : 'Click a palette piece, then place it. Right-click removes.'}</span>
                 <span>${board.filter(Boolean).length} pieces</span>
               </div>
             </div>
@@ -556,7 +569,7 @@ export function mountCustom(root) {
               </div>
               <div class="import-error" id="customSetupError" ${setupError ? '' : 'hidden'}>${esc(setupError)}</div>
               <button class="btn btn-primary btn-full" id="startCustomMatch" type="button">${icon('swords', 16)} Start custom match</button>
-              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant; pawns promote to queens. A kingless side is never in check and loses when its last piece is captured. Stockfish review is not available for custom pieces.</p>
+              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant; pawns promote to queens. A kingless side is never in check and loses when its last piece is captured. Stockfish review is not available for custom pieces. Custom pieces and loadouts stay in this browser on this device.</p>
             </section>
 
             <section class="card custom-pieces-card">
@@ -579,6 +592,7 @@ export function mountCustom(root) {
       if (!square) return;
       const index = squareIndex(square.dataset.square);
       if (index < 0) return;
+      clearMateHighlight();
       if (eraser) board[index] = null;
       else board[index] = { color: paletteColor, type: palette.type, ...(palette.customId ? { customId: palette.customId } : {}) };
       setupError = '';
@@ -591,6 +605,7 @@ export function mountCustom(root) {
       const index = squareIndex(square.dataset.square);
       if (index >= 0) board[index] = null;
       setupError = '';
+      clearMateHighlight();
       renderSetup();
     });
     for (const button of $$('[data-palette-color]', root)) {
@@ -622,6 +637,9 @@ export function mountCustom(root) {
     }
     $('#customTurn', root)?.addEventListener('change', (event) => {
       turn = event.target.value === 'b' ? 'b' : 'w';
+      clearMateHighlight();
+      setupError = '';
+      renderSetup();
     });
     $('#customPlayerColor', root)?.addEventListener('change', (event) => {
       playerColor = event.target.value === 'b' ? 'b' : 'w';
@@ -682,6 +700,7 @@ export function mountCustom(root) {
     loadoutName = entry.name || '';
     activeLoadoutId = entry.id;
     setupError = '';
+    clearMateHighlight();
     renderSetup();
   }
 
@@ -718,17 +737,65 @@ export function mountCustom(root) {
     board = board.map((piece) => (piece?.customId === id ? null : piece));
     if (palette.customId === id) palette = { type: 'q', customId: null };
     saveCustomPieces();
+    clearMateHighlight();
     renderSetup();
   }
 
-  function startMatch() {
+  function matingPieceList(pieces, defs) {
+    const labels = pieces.map(({ index, piece }) => {
+      const name = pieceName(piece, defs);
+      const label = piece.type === 'c' ? name : name.toLowerCase();
+      return `${piece.color === 'w' ? "White's" : "Black's"} ${label} on ${squareName(index)}`;
+    });
+    if (labels.length <= 1) return labels[0] || 'The checking piece';
+    return `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
+  }
+
+  async function startMatch() {
+    if (matePromptOpen) return;
     const defs = definitions();
     const validation = validatePosition(board, turn, defs);
     if (!validation.ok) {
+      if (validation.reason === 'checkmate' && validation.checkingPieces?.length) {
+        const pieces = validation.checkingPieces;
+        mateHighlight = {
+          squares: new Set(pieces.map((entry) => entry.index)),
+          kingIndex: validation.kingIndexes?.[0] ?? -1,
+        };
+        setupError = '';
+        renderSetup();
+        const plural = pieces.length > 1;
+        matePromptOpen = true;
+        const remove = await confirmDialog({
+          title: 'Starting position is checkmate',
+          body: `${matingPieceList(pieces, defs)} ${plural ? 'are' : 'is'} delivering checkmate. Remove ${plural ? 'these pieces' : 'this piece'} from the board and keep editing?`,
+          confirmText: plural ? 'Remove pieces' : 'Remove piece',
+          cancelText: 'Keep editing',
+          danger: true,
+        });
+        matePromptOpen = false;
+        if (!remove) {
+          setupError = 'This position is checkmate. Remove the highlighted pieces or adjust the board before starting.';
+          renderSetup();
+          return;
+        }
+        for (const entry of pieces) board[entry.index] = null;
+        clearMateHighlight();
+        setupError = '';
+        renderSetup();
+        toast(
+          'Mating pieces removed',
+          `Removed ${pieces.length} checkmating piece${pieces.length === 1 ? '' : 's'}. Adjust the board, then start the match.`,
+          'success',
+          4200,
+        );
+        return;
+      }
       setupError = validation.error;
       renderSetup();
       return;
     }
+    clearMateHighlight();
     setupError = '';
     matchStartBoard = cloneBoard(board);
     matchStartTurn = turn;
@@ -1175,6 +1242,7 @@ export function mountCustom(root) {
       }
       handle.close();
       toast(existing ? 'Custom piece updated' : 'Custom piece created', name, 'success', 3000);
+      clearMateHighlight();
       renderSetup();
     });
   }
