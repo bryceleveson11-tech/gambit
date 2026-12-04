@@ -45,9 +45,9 @@ uploaded or synced between devices.
 - The board editor supports placing individual pieces, clearing squares, quick presets, and saving/loading loadouts.
 - Kings are optional. A side with a king can win by checkmate; a side without one is never in check and loses when its last piece is captured. Loadouts need at least one piece per side and cannot start with the other side already in check.
 - If the starting position is already checkmate, the editor highlights the checking piece(s), asks whether to remove them, and then lets you continue editing.
-- Create custom pieces with two uploaded sprites (light and dark), a paintable attack pattern, an optional jump-over-pieces rule, and a bot value.
+- Create custom pieces with two uploaded sprites (light and dark), a paintable attack pattern, an optional jump-over-pieces rule, a bot value, and an optional pawn-promotion toggle.
 - Sprites larger than the 192 px tile are shrunk automatically. Small sprites can be enlarged to fill the tile. A **Remove background** option flood-fills a solid background colour from the edges and makes it transparent.
-- Custom matches use a small local custom-rules engine: no castling, no en passant, pawns promote to queens, and no Stockfish review or rating changes.
+- Custom matches use a small local custom-rules engine: no castling, no en passant, and no Stockfish review or rating changes. Pawns promote to a queen or any custom piece with its pawn-promotion option enabled; Gambit asks which piece to choose.
 
 ### Photos
 

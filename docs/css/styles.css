@@ -10385,6 +10385,56 @@ body.puzzle-is-loading {
   margin-top: 18px;
 }
 
+.promotion-dialog {
+  text-align: center;
+}
+
+.promotion-dialog > p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.custom-promotion-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.custom-promotion-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 92px;
+  padding: 10px 8px;
+  background: #fbfcf9;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink-soft);
+  font: inherit;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.custom-promotion-choice:hover {
+  background: #f3f9ed;
+  border-color: #b8d3a4;
+  transform: translateY(-1px);
+}
+
+.custom-promotion-choice img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.custom-promotion-choice strong {
+  font-size: 8.5px;
+  line-height: 1.25;
+}
+
 @media (max-width: 1040px) {
   .custom-layout,
   .custom-match-layout {

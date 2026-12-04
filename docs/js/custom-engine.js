@@ -222,6 +222,21 @@ export class CustomGame {
     return this.findKings(color).some((king) => this.isAttacked(king, oppositeColor(color)));
   }
 
+  promotionOptions() {
+    const options = [{ type: 'q' }];
+    for (const def of Object.values(this.definitions || {})) {
+      if (!def?.canPromote || !def?.id) continue;
+      options.push({ type: 'c', customId: def.id });
+    }
+    return options;
+  }
+
+  promotionLabel(promotion) {
+    if (!promotion) return '';
+    if (promotion.type === 'c') return this.definitions?.[promotion.customId]?.name || 'Custom';
+    return promotion.type.toUpperCase();
+  }
+
   #pseudoMoves(index) {
     const piece = this.board[index];
     if (!piece || piece.color !== this.turn) return [];
@@ -250,7 +265,11 @@ export class CustomGame {
       const rank = Math.floor(index / 8);
       const one = targetIndex(index, 0, dir);
       if (one >= 0 && !this.board[one]) {
-        addTarget(one, rank + dir === promoteRank ? { promotion: 'q' } : {});
+        if (rank + dir === promoteRank) {
+          for (const promotion of this.promotionOptions()) addTarget(one, { promotion });
+        } else {
+          addTarget(one);
+        }
         if (rank === startRank) {
           const two = targetIndex(index, 0, dir * 2);
           if (two >= 0 && !this.board[two]) addTarget(two);
@@ -259,7 +278,11 @@ export class CustomGame {
       for (const dx of [-1, 1]) {
         const capture = targetIndex(index, dx, dir);
         if (capture >= 0 && this.board[capture] && this.board[capture].color !== piece.color && this.board[capture].type !== 'k') {
-          addTarget(capture, rank + dir === promoteRank ? { promotion: 'q' } : {});
+          if (rank + dir === promoteRank) {
+            for (const promotion of this.promotionOptions()) addTarget(capture, { promotion });
+          } else {
+            addTarget(capture);
+          }
         }
       }
       return moves;
@@ -305,10 +328,13 @@ export class CustomGame {
     const piece = board[move.from];
     if (!piece) return;
     board[move.from] = null;
-    board[move.to] = {
-      ...piece,
-      type: move.promotion ? move.promotion : piece.type,
-    };
+    const next = { ...piece };
+    if (move.promotion) {
+      next.type = move.promotion.type;
+      if (move.promotion.type === 'c') next.customId = move.promotion.customId;
+      else delete next.customId;
+    }
+    board[move.to] = next;
   }
 
   legalMoves() {
@@ -342,7 +368,14 @@ export class CustomGame {
 
   makeMove(move) {
     const legal = this.legalMoves();
-    const chosen = legal.find((entry) => entry.from === move.from && entry.to === move.to && (entry.promotion || null) === (move.promotion || null));
+    const promotionKey = (promotion) => promotion
+      ? `${promotion.type}:${promotion.type === 'c' ? promotion.customId || '' : ''}`
+      : '';
+    const chosen = legal.find((entry) =>
+      entry.from === move.from &&
+      entry.to === move.to &&
+      promotionKey(entry.promotion) === promotionKey(move.promotion),
+    );
     if (!chosen) return null;
     const movingPiece = this.board[chosen.from];
     const label = this.pieceLabel(movingPiece);
@@ -355,7 +388,8 @@ export class CustomGame {
     const replies = eliminated ? [] : this.legalMoves();
     const mate = !eliminated && replies.length === 0 && check;
     const stalemate = !eliminated && replies.length === 0 && !check;
-    const notation = `${label} ${squareName(chosen.from)}${capture ? 'x' : '-'}${squareName(chosen.to)}${chosen.promotion ? '=Q' : ''}${mate ? '#' : check ? '+' : ''}`;
+    const promotionSuffix = chosen.promotion ? `=${this.promotionLabel(chosen.promotion)}` : '';
+    const notation = `${label} ${squareName(chosen.from)}${capture ? 'x' : '-'}${squareName(chosen.to)}${promotionSuffix}${mate ? '#' : check ? '+' : ''}`;
     const record = {
       ...chosen,
       notation,
@@ -449,7 +483,11 @@ export function chooseBotMove(game) {
         ? Number(game.definitions[move.capturedPiece?.customId]?.value) || 300
         : STANDARD_VALUES[move.captured] || 0;
     }
-    if (move.promotion) score += 700;
+    if (move.promotion) {
+      score += move.promotion.type === 'c'
+        ? Math.max(150, Number(game.definitions?.[move.promotion.customId]?.value) || 300)
+        : 700;
+    }
     // Nudge the bot toward the centre without turning it into a real engine.
     score += 20 - Math.abs((move.to % 8) - 3.5) * 2 - Math.abs(Math.floor(move.to / 8) - 3.5) * 2;
     if (score > bestScore) {

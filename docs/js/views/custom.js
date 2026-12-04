@@ -475,7 +475,7 @@ export function mountCustom(root) {
         </div>
         <div class="custom-piece-row-copy">
           <strong>${esc(def.name)}</strong>
-          <span>${def.pattern.length} attack square${def.pattern.length === 1 ? '' : 's'} · ${def.canJump ? 'jumps' : 'slides'}</span>
+          <span>${def.pattern.length} attack square${def.pattern.length === 1 ? '' : 's'} · ${def.canJump ? 'jumps' : 'slides'}${def.canPromote ? ' · promotion option' : ''}</span>
         </div>
         <button class="icon-button" type="button" data-edit-piece="${esc(def.id)}" aria-label="Edit ${esc(def.name)}">${icon('settings', 15)}</button>
         <button class="icon-button danger-icon" type="button" data-delete-piece="${esc(def.id)}" aria-label="Delete ${esc(def.name)}">${icon('trash', 15)}</button>
@@ -569,7 +569,7 @@ export function mountCustom(root) {
               </div>
               <div class="import-error" id="customSetupError" ${setupError ? '' : 'hidden'}>${esc(setupError)}</div>
               <button class="btn btn-primary btn-full" id="startCustomMatch" type="button">${icon('swords', 16)} Start custom match</button>
-              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant; pawns promote to queens. A kingless side is never in check and loses when its last piece is captured. Stockfish review is not available for custom pieces. Custom pieces and loadouts stay in this browser on this device.</p>
+              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant. Pawns promote to a queen or any custom piece with its pawn-promotion option enabled. A kingless side is never in check and loses when its last piece is captured. Stockfish review is not available for custom pieces. Custom pieces and loadouts stay in this browser on this device.</p>
             </section>
 
             <section class="card custom-pieces-card">
@@ -939,8 +939,64 @@ export function mountCustom(root) {
     }
   }
 
+  function choosePromotion(moves, color) {
+    const defs = definitions();
+    const options = moves.map((move, index) => {
+      const promotion = move.promotion;
+      const promotedPiece = promotion.type === 'c'
+        ? { color, type: 'c', customId: promotion.customId }
+        : { color, type: promotion.type };
+      const label = promotion.type === 'c'
+        ? defs[promotion.customId]?.name || 'Custom piece'
+        : 'Queen';
+      return `<button class="custom-promotion-choice" type="button" data-promotion-choice="${index}">
+        <img src="${esc(pieceSource(promotedPiece, defs))}" alt="" />
+        <strong>${esc(label)}</strong>
+      </button>`;
+    }).join('');
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (choice) => {
+        if (settled) return;
+        settled = true;
+        handle?.close();
+        resolve(choice || null);
+      };
+      const handle = openOverlay(
+        `<div class="promotion-dialog">
+          <span class="eyebrow">Pawn promotion</span>
+          <h2>Choose the new piece.</h2>
+          <p>Your pawn reached the last rank.</p>
+          <div class="custom-promotion-options">${options}</div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" data-promotion-cancel type="button">Cancel</button>
+          </div>
+        </div>`,
+        {
+          className: 'modal-small',
+          onClose: () => {
+            if (!settled) {
+              settled = true;
+              resolve(null);
+            }
+          },
+        },
+      );
+      if (!handle) {
+        resolve(null);
+        return;
+      }
+      for (const button of handle.overlay.querySelectorAll('[data-promotion-choice]')) {
+        button.addEventListener('click', () => {
+          finish(moves[Number(button.dataset.promotionChoice)]);
+        });
+      }
+      handle.overlay.querySelector('[data-promotion-cancel]')?.addEventListener('click', () => finish(null));
+    });
+  }
+
   function bindMatch() {
-    $('#customMatchBoard', root)?.addEventListener('click', (event) => {
+    $('#customMatchBoard', root)?.addEventListener('click', async (event) => {
       if (!game) return;
       const square = event.target.closest?.('[data-square]');
       if (!square) return;
@@ -950,7 +1006,14 @@ export function mountCustom(root) {
       if (status.over || botThinking) return;
       if (opponent === 'bot' && game.turn !== playerColor) return;
       if (selected !== null && legalTargets.has(index)) {
-        makeMatchMove(legalTargets.get(index));
+        const candidates = game.movesFrom(selected).filter((move) => move.to === index);
+        if (candidates.length > 1) {
+          const movingPiece = game.pieceAt(selected);
+          const chosen = await choosePromotion(candidates, movingPiece?.color || game.turn);
+          if (chosen && mode === 'match' && game) makeMatchMove(chosen);
+          return;
+        }
+        makeMatchMove(candidates[0] || legalTargets.get(index));
         return;
       }
       const piece = game.pieceAt(index);
@@ -1036,6 +1099,7 @@ export function mountCustom(root) {
   function openPieceEditor(existing = null) {
     let name = existing?.name || '';
     let canJump = existing?.canJump ?? true;
+    let canPromote = existing?.canPromote ?? false;
     let value = existing?.value ?? 300;
     let pattern = new Set((existing?.pattern || []).map(([dx, dy]) => patternKey(dx, dy)));
     let light = {
@@ -1094,6 +1158,10 @@ export function mountCustom(root) {
           <div class="custom-piece-form">
             <div class="field"><label for="pieceName">Piece name</label><input id="pieceName" type="text" maxlength="40" value="${esc(name)}" placeholder="e.g. Wyvern" /></div>
             <div class="field"><label for="pieceValue">Bot value</label><input id="pieceValue" type="number" min="0" max="2000" step="10" value="${value}" /></div>
+            <label class="jump-toggle">
+              <input id="pieceCanPromote" type="checkbox" ${canPromote ? 'checked' : ''} />
+              <span><strong>Pawn promotion option</strong><small>Allow a pawn that reaches the last rank to become this piece. Queen promotion is always available.</small></span>
+            </label>
             <div class="sprite-cards">${spriteCard('light')}${spriteCard('dark')}</div>
             <div class="import-error" id="customPieceError" ${error ? '' : 'hidden'}>${esc(error)}</div>
           </div>
@@ -1130,6 +1198,7 @@ export function mountCustom(root) {
     const nameInput = $('#pieceName', overlay);
     const valueInput = $('#pieceValue', overlay);
     const canJumpInput = $('#pieceCanJump', overlay);
+    const canPromoteInput = $('#pieceCanPromote', overlay);
     const errorBox = $('#customPieceError', overlay);
     const patternGrid = $('#patternGrid', overlay);
     const countEl = $('#patternCount', overlay);
@@ -1213,6 +1282,7 @@ export function mountCustom(root) {
       name = nameInput.value.trim();
       value = Math.max(0, Math.min(2000, Number(valueInput.value) || 0));
       canJump = canJumpInput.checked;
+      canPromote = canPromoteInput.checked;
       if (!name) { showError('Give the piece a name.'); return; }
       if (!light.dataUrl || !dark.dataUrl) { showError('Upload both a white and a black sprite.'); return; }
       if (!pattern.size) { showError('Paint at least one attack square.'); return; }
@@ -1224,6 +1294,7 @@ export function mountCustom(root) {
         darkSprite: dark.dataUrl,
         pattern: patternFromSet(pattern),
         canJump,
+        canPromote,
         value,
         updatedAt: Date.now(),
       };
