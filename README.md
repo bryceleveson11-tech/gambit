@@ -251,8 +251,9 @@ Local Node API (the GitHub Pages build uses `browser-engine.js` instead):
 - **chess.js** — BSD-2-Clause, https://github.com/jhlywa/chess.js.
 - **Deltarune bot portraits** — in-game sprites sourced from the Deltarune Wiki;
   see `public/bots/README.md`. Deltarune belongs to Toby Fox; this project is an
-  unofficial fan project. Kaizo Knight is a Deltarune difficulty mod by
-  EnderCat8, and its portrait uses the Knight's official in-game battle sprite.
+  unofficial fan project. The Kaizo Knight portrait is extracted from the
+  Kaizo Knight mod's own game files on this Mac; Kaizo Knight is a Deltarune
+  difficulty mod by EnderCat8.
 - **Community board** — hosted on the public `ntfy.sh` service; no account is
   required to read or post. Sharing can be disabled in settings.
 - **Puzzles** — selected positions adapted from the Lichess open puzzle database (CC0). Brilliant labels are a local heuristic inspired by chess.com, not official chess.com classifications.
