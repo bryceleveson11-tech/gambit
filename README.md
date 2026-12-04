@@ -1,5 +1,9 @@
 # Gambit
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bryceleveson11-tech/gambit)
+
+**GitHub:** https://github.com/bryceleveson11-tech/gambit
+
 A local chess training room: an adaptive bot, live move verdicts, three puzzle modes, and a full game review. Built as a single-page app with a tiny Node server and a local Stockfish 17 process.
 
 Open it at **http://127.0.0.1:4174** after starting the server.
@@ -87,10 +91,11 @@ Stockfish analysis/bot API. The repository includes a `Dockerfile`,
 
 The easiest path is Render:
 
-1. Push this repository to GitHub.
-2. In Render, choose **New → Blueprint**, connect the repository and deploy. The
-   included `render.yaml` configures Docker, the health check, and a small
-   Stockfish process (2 threads, 64 MB hash) for the free plan.
+1. Click the **Deploy to Render** button at the top of this README (or open
+   https://render.com/deploy?repo=https://github.com/bryceleveson11-tech/gambit).
+2. Sign in with GitHub and approve the blueprint. The included `render.yaml`
+   configures Docker, the health check, and a small Stockfish process
+   (2 threads, 64 MB hash) for the free plan.
 3. Open the generated `https://…onrender.com` URL. Share that URL with players.
 
 Any host that can run the Dockerfile works too. The app still starts the local
