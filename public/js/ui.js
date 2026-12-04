@@ -133,9 +133,17 @@ const BOT_PALETTES = [
   { bg: 'linear-gradient(135deg,#8fa9c7,#536d8f)', face: '#f2f6fb', eye: '#1c2c3e', accent: '#3c516b', ring: '#d3dfed' },
 ];
 
+function botImageSource(source) {
+  const value = String(source || '');
+  // The static Pages build lives under /gambit/, so a stored root-relative
+  // path would escape the app. Normalizing keeps saved games portable.
+  return value.startsWith('/') ? value.slice(1) : value;
+}
+
 export function botAvatar(bot, { size = 'md', status = false, className = '' } = {}) {
   const variant = clamp(Number(bot?.variant) || 1, 1, 6);
   const palette = BOT_PALETTES[variant - 1];
+  const avatarBg = bot?.avatarBg || palette.bg;
   const happy = variant % 3 === 1;
   const visor = variant % 3 === 2;
   const eyes = happy
@@ -153,9 +161,9 @@ export function botAvatar(bot, { size = 'md', status = false, className = '' } =
     : variant === 2
       ? `<path d="M27 25 20 18"/><path d="M73 25 80 18"/><circle cx="18" cy="16" r="2.5" fill="${palette.accent}"/><circle cx="82" cy="16" r="2.5" fill="${palette.accent}"/>`
       : '';
-  return `
-    <span class="bot-avatar bot-avatar-${size} ${className}" style="--bot-bg:${palette.bg};--bot-face:${palette.face};--bot-eye:${palette.eye};--bot-accent:${palette.accent};--bot-ring:${palette.ring}" aria-label="${esc(bot?.name || 'Bot')}">
-      <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+  const portrait = bot?.image
+    ? `<img class="bot-avatar-image" src="${esc(botImageSource(bot.image))}" alt="" draggable="false" />`
+    : `<svg viewBox="0 0 100 100" role="img" aria-hidden="true">
         <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,.16)"/>
         ${antenna}
         <rect x="18" y="32" width="64" height="53" rx="21" fill="var(--bot-face)" stroke="rgba(31,39,32,.16)" stroke-width="2"/>
@@ -164,7 +172,10 @@ export function botAvatar(bot, { size = 'md', status = false, className = '' } =
         <g fill="none" stroke="var(--bot-eye)" stroke-width="3.2" stroke-linecap="round">${eyes}${mouth}</g>
         <circle cx="31" cy="45" r="2" fill="var(--bot-accent)" opacity=".3"/>
         <circle cx="69" cy="45" r="2" fill="var(--bot-accent)" opacity=".3"/>
-      </svg>
+      </svg>`;
+  return `
+    <span class="bot-avatar bot-avatar-${size} ${className}" style="--bot-bg:${avatarBg};--bot-face:${palette.face};--bot-eye:${palette.eye};--bot-accent:${palette.accent};--bot-ring:${palette.ring}" aria-label="${esc(bot?.name || 'Bot')}">
+      ${portrait}
       ${status ? '<span class="avatar-status" aria-hidden="true"></span>' : ''}
     </span>
   `;

@@ -25,6 +25,7 @@ import {
   getGames,
 } from '../store.js';
 import { analyzePosition, getBotMove, getBrilliantChance } from '../engine-client.js';
+import { shareBrilliantMove } from '../community.js';
 import { ChessBoard } from '../board.js';
 import { classifyMove, compactClassification } from '../classify.js';
 import { buildReview } from '../review.js';
@@ -1100,6 +1101,7 @@ export async function mountPlay(root, ctx) {
           }
         }, 10200);
         saveBrilliantPhoto(moveRecord);
+        shareBrilliantMove(game, moveRecord).catch(() => {});
       }
       const chance = game.brilliantChance;
       if (actor === 'player' && game.mode === 'brilliant' && chance?.pending && moveRecord.ply === chance.pendingPly) {

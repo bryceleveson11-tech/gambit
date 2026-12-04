@@ -263,6 +263,10 @@ function openSettings() {
           <span><strong>Evaluation bar</strong><small>Show the engine's live assessment</small></span>
           <input id="settingsEval" type="checkbox" ${profile.settings.showEval ? 'checked' : ''} />
         </label>
+        <label class="switch-row">
+          <span><strong>Share brilliant moves</strong><small>Put your brilliant moves on the public Gambit board. Only your display name, opponent and move are shared.</small></span>
+          <input id="settingsShareBrilliant" type="checkbox" ${profile.settings.shareBrilliant !== false ? 'checked' : ''} />
+        </label>
       </div>
       <div class="settings-danger">
         <button class="link-button danger-link" id="resetProgress" type="button">${icon('trash', 16)} Reset all local progress</button>
@@ -295,6 +299,7 @@ function openSettings() {
         sound: handle.overlay.querySelector('#settingsSound').checked,
         coach: handle.overlay.querySelector('#settingsCoach').checked,
         showEval: handle.overlay.querySelector('#settingsEval').checked,
+        shareBrilliant: handle.overlay.querySelector('#settingsShareBrilliant').checked,
       };
       if (rating !== oldRating) {
         next.ratingHistory = [...next.ratingHistory, { rating, ts: Date.now() }].slice(-40);

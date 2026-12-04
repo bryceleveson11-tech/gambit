@@ -18,6 +18,10 @@ uploaded or synced between devices.
 
 ### Play
 
+- **A Deltarune cast.** The adaptive ladder is themed around in-game Deltarune
+  characters: Hatted Ralsei, Lancer, Susie, Flowery, The Roaring Knight and
+  Kaizo Knight. Their official in-game sprites carry the difficulty from gentle
+  sparring to the full-strength engine.
 - **Chess.com presentation.** The board uses the Neo piece set with the official green board theme, and every
   classification uses the familiar chess.com move icons (Brilliant, Great,
   Best, Excellent, Good, Book, Forced, Inaccuracy, Mistake, Miss and Blunder).
@@ -38,6 +42,11 @@ uploaded or synced between devices.
 - **A coach, not a black box.** Every verdict includes the engine’s line and a plain-language explanation. Hints draw the engine’s candidate arrow on the board.
 - **Game review.** Accuracy and grade for both players, an evaluation graph, quality counts, the turning points, coach takeaways, PGN export, and move-by-move replay. Existing games can be **re-analysed at depth 16** from the review header.
 - **Clocks, captured-piece tray beside each player name, promotion, drag or click moves, official Chess.com sounds, and an in-progress navigation guard.**
+- **Recent wins and the brilliant board.** The home screen lists your recent
+  wins against each bot. It also shows brilliant moves shared by other people
+  playing Gambit; only the display name, opponent and move notation are posted,
+  and sharing can be turned off in settings. Imported games never enter that
+  board.
 
 ### Custom loadouts
 
@@ -83,6 +92,11 @@ pieces, loadouts and photos — is stored in the browser's local storage on that
 device. There are no accounts and no server-side profiles. Opening Gambit on a
 second device or in another browser starts a separate, empty training profile;
 clearing site data removes that device's data permanently.
+
+The one exception is the optional public brilliant-moves board: when sharing is
+enabled, Gambit posts only your display name, opponent bot and move notation to
+a public `ntfy.sh` topic. It never posts saved games, ratings, PGNs or puzzle
+data. You can turn sharing off under **Player settings**.
 
 ## Run it
 
@@ -201,7 +215,9 @@ public/
   js/store.js               localStorage profile, games, puzzles and ratings
   js/ui.js                  Avatars, modals, toasts, sparklines
   js/browser-engine.js      Stockfish WASM adapter used by the static build
+  js/community.js           Optional public brilliant-move board
   js/views/                 Home, Play, Puzzles, Review, Progress
+  bots/                     In-game Deltarune sprites for the bot cast
   vendor/stockfish/         Stockfish 19 Lite JS + WASM (GPLv3)
   scripts/build-pages.mjs   Builds the static GitHub Pages app into docs/
   desktop/GambitApp.swift   Native macOS shell (WKWebView + server lifecycle)
@@ -233,6 +249,12 @@ Local Node API (the GitHub Pages build uses `browser-engine.js` instead):
   web app bundles Stockfish.js 19 Lite (see `public/vendor/stockfish/`). Upstream:
   https://stockfishchess.org and https://github.com/nmrugg/stockfish.js.
 - **chess.js** — BSD-2-Clause, https://github.com/jhlywa/chess.js.
+- **Deltarune bot portraits** — in-game sprites sourced from the Deltarune Wiki;
+  see `public/bots/README.md`. Deltarune belongs to Toby Fox; this project is an
+  unofficial fan project. Kaizo Knight is a Deltarune difficulty mod by
+  EnderCat8, and its portrait uses the Knight's official in-game battle sprite.
+- **Community board** — hosted on the public `ntfy.sh` service; no account is
+  required to read or post. Sharing can be disabled in settings.
 - **Puzzles** — selected positions adapted from the Lichess open puzzle database (CC0). Brilliant labels are a local heuristic inspired by chess.com, not official chess.com classifications.
 - **Board pieces, board texture, piece sounds and move classification icons** —
   the Neo piece set, default green board texture, piece-movement sounds and

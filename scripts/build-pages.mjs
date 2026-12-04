@@ -19,7 +19,7 @@ function walk(dir) {
   return entries;
 }
 
-const assetPattern = /(["'`])\/(pieces|icons|boards|sounds|data)\//g;
+const assetPattern = /(["'`])\/(pieces|icons|boards|sounds|data|bots)\//g;
 for (const file of walk(docsDir)) {
   const ext = path.extname(file).toLowerCase();
   if (!['.html', '.js', '.css', '.webmanifest', '.json'].includes(ext)) continue;

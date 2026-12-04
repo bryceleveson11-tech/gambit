@@ -7,46 +7,60 @@ const MAX_SAVED_GAMES = 30;
 
 const BOT_TIERS = [
   {
+    id: 'ralsei',
     max: 749,
-    name: 'Pip',
-    title: 'The friendly pawn',
+    name: 'Hatted Ralsei',
+    title: 'The gentle guide',
     variant: 1,
-    bio: 'Learning the ropes with you. Pip knows the rules and loves a good pawn push, but will leave pieces hanging now and then.',
+    image: '/bots/ralsei-hatted.png',
+    bio: 'A soft-spoken sparring partner who keeps the board tidy and gives you room to learn. He will still punish a loose piece.',
   },
   {
+    id: 'lancer',
     max: 1099,
-    name: 'Nova',
-    title: 'The tactical spark',
+    name: 'Lancer',
+    title: 'The mischievous prince',
     variant: 2,
-    bio: 'A lively club player who enjoys open positions, quick development and the occasional fork.',
+    image: '/bots/lancer.png',
+    bio: 'A playful prince with a taste for dramatic charges. Expect quick sorties, cheeky forks and the occasional overextension.',
   },
   {
+    id: 'susie',
     max: 1449,
-    name: 'Milo',
-    title: 'The steady club player',
+    name: 'Susie',
+    title: 'The relentless brawler',
     variant: 3,
-    bio: 'Patient and solid. Milo will not hand you the game, but gives you time to build a real plan.',
+    image: '/bots/susie.png',
+    bio: 'A blunt, aggressive brawler. Susie comes forward early, trades pieces and makes you earn every quiet move.',
   },
   {
+    id: 'flowery',
     max: 1799,
-    name: 'Sable',
-    title: 'The positional fox',
+    name: 'Flowery',
+    title: 'The flower with a plan',
     variant: 4,
-    bio: 'Sable applies quiet pressure, improves every piece and punishes loose pawns. Accuracy matters here.',
+    image: '/bots/flowery.png',
+    bio: 'A theatrical flower duelist who sets little traps, loves a grand sacrifice and never passes up a chance to perform.',
   },
   {
+    id: 'roaring-knight',
     max: 2199,
-    name: 'Kestrel',
-    title: 'The sharp competitor',
+    name: 'The Roaring Knight',
+    title: 'The dark blade',
     variant: 5,
-    bio: 'A dangerous tactician with very few free chances. One loose move is usually enough for Kestrel.',
+    image: '/bots/roaring-knight.png',
+    avatarBg: 'linear-gradient(135deg,#2f3c45,#13181e)',
+    bio: 'A silent, sharp shadow. The Knight gives very little away and turns one loose move into a lost position.',
   },
   {
+    id: 'kaizo-knight',
     max: 3000,
-    name: 'Atlas',
-    title: 'The full-strength engine',
+    name: 'Kaizo Knight',
+    title: 'The impossible duel',
     variant: 6,
-    bio: 'The complete Stockfish experience. Bring your best calculation and your best nerves.',
+    image: '/bots/kaizo-knight.png',
+    avatarBg: 'linear-gradient(135deg,#4b2235,#1c1119)',
+    bio: 'The Knight at its most relentless. Full-strength Stockfish, deep calculation and no free chances. Bring a plan and nerves.',
   },
 ];
 
@@ -103,6 +117,7 @@ const defaultProfile = () => ({
     sound: true,
     showEval: true,
     coach: true,
+    shareBrilliant: true,
   },
 });
 
@@ -259,8 +274,31 @@ export function recordPuzzleSolved(mode, puzzleId, { attempts = 1, gaveUp = fals
   return { profile: streakUpdate || profile, attempts };
 }
 
+const LEGACY_BOT_NAMES = new Set(['Pip', 'Nova', 'Milo', 'Sable', 'Kestrel', 'Atlas']);
+
 export function getGames() {
-  return read(GAMES_KEY, () => []);
+  const games = read(GAMES_KEY, () => []);
+  let changed = false;
+  const migrated = games.map((game) => {
+    if (game?.imported || !game?.bot || !LEGACY_BOT_NAMES.has(game.bot.name)) return game;
+    const tier = botForVariant(game.bot.variant);
+    changed = true;
+    return {
+      ...game,
+      bot: {
+        ...game.bot,
+        id: tier.id,
+        name: tier.name,
+        title: tier.title,
+        variant: tier.variant,
+        image: tier.image,
+        avatarBg: tier.avatarBg,
+        bio: tier.bio,
+      },
+    };
+  });
+  if (changed) write(GAMES_KEY, migrated);
+  return migrated;
 }
 
 export function saveGame(game) {
@@ -353,6 +391,14 @@ export function botForRating(rating) {
 
 export function allBotTiers() {
   return BOT_TIERS;
+}
+
+export function botForId(id) {
+  return BOT_TIERS.find((tier) => tier.id === id) || null;
+}
+
+export function botForVariant(variant) {
+  return BOT_TIERS[clamp(Number(variant) || 1, 1, BOT_TIERS.length) - 1] || BOT_TIERS[0];
 }
 
 export function recentForm(games = getGames(), limit = 6) {

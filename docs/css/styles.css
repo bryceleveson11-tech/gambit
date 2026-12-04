@@ -1225,6 +1225,14 @@ button:focus:not(:focus-visible) {
   height: 100%;
 }
 
+.bot-avatar-image {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 2px rgba(18, 30, 20, 0.22));
+}
+
 .bot-avatar-xs { width: 25px; height: 25px; }
 .bot-avatar-sm { width: 34px; height: 34px; }
 .bot-avatar-md { width: 44px; height: 44px; }
@@ -1831,6 +1839,215 @@ button:focus:not(:focus-visible) {
   margin-top: 2px;
   color: var(--muted);
   font-size: 9px;
+}
+
+.community-card {
+  grid-column: span 12;
+  padding: 21px 22px;
+}
+
+.community-count {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 5px 9px;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 14px;
+}
+
+.community-panel {
+  min-width: 0;
+  padding: 15px 16px;
+  background: #fafbf7;
+  border: 1px solid #edf1e8;
+  border-radius: 13px;
+}
+
+.community-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf1e8;
+}
+
+.community-panel-head h4 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: -0.3px;
+}
+
+.community-panel-mark {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 8px;
+}
+
+.community-status {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  color: var(--muted);
+  background: #f0f2ec;
+  border-radius: 20px;
+  font-size: 7.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.community-status.is-live {
+  color: #3f652b;
+  background: var(--green-soft);
+}
+
+.community-status.is-offline {
+  color: #9d433d;
+  background: var(--red-soft);
+}
+
+.community-list {
+  margin-top: 2px;
+}
+
+.community-win-row,
+.community-brilliant-row {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+  border-top: 1px solid #eef1e8;
+  text-align: left;
+}
+
+.community-win-row {
+  grid-template-columns: 23px 32px minmax(0, 1fr) 14px;
+}
+
+.community-brilliant-row {
+  grid-template-columns: 26px minmax(0, 1fr) 34px;
+}
+
+.community-win-row:first-child,
+.community-brilliant-row:first-child {
+  border-top: 0;
+}
+
+.community-win-row:hover .community-row-main strong {
+  color: var(--green-dark);
+}
+
+.community-win-row:hover .community-chevron {
+  transform: translateX(2px);
+}
+
+.community-row-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.community-row-main strong {
+  overflow: hidden;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.community-row-main span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 8.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.community-chevron {
+  color: var(--muted-light);
+  transition: transform 150ms ease;
+}
+
+.community-brilliant-badge {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: var(--green-soft);
+  border-radius: 7px;
+}
+
+.community-brilliant-badge img {
+  width: 18px;
+  height: 18px;
+}
+
+.community-empty {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 64px;
+  padding: 10px 0 3px;
+}
+
+.community-empty-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 9px;
+}
+
+.community-empty > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.community-empty strong {
+  font-size: 10.5px;
+}
+
+.community-empty span {
+  color: var(--muted);
+  font-size: 8.5px;
+}
+
+.community-empty .btn {
+  flex: 0 0 auto;
+}
+
+.community-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid #eef1e8;
+  color: var(--muted-light);
+  font-size: 8px;
+  line-height: 1.4;
 }
 
 .insight-card {
@@ -6995,6 +7212,10 @@ input[type="range"]::-moz-range-thumb {
   .recent-card,
   .insight-card {
     grid-column: span 12;
+  }
+
+  .community-grid {
+    grid-template-columns: 1fr;
   }
 
   .daily-body {

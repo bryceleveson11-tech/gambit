@@ -13,6 +13,7 @@ import {
   getGames,
   getPuzzleProgress,
   botForRating,
+  botForId,
   PUZZLE_MODES,
   recentForm,
   accuracyAverage,
@@ -20,6 +21,7 @@ import {
 import { botAvatar, userAvatar, sparkline, difficultyLabel, resultTone, resultLabel } from '../ui.js';
 import { renderMiniBoard } from '../board.js';
 import { loadPuzzles, puzzlesForMode } from '../puzzle-data.js';
+import { loadBrilliantFeed, localBrilliantMoves } from '../community.js';
 
 function resultLetter(result) {
   if (result === 'win') return 'W';
@@ -70,6 +72,35 @@ export async function mountHome(root, ctx) {
 
   const lastReview = lastGame?.review;
   const takeaway = lastReview?.takeaways?.[0];
+  const recentWins = games.filter((game) => game.result === 'win' && !game.imported).slice(0, 5);
+  const localBrilliants = localBrilliantMoves(games, profile, 3);
+
+  function brilliantRow(item, local = false) {
+    const itemBot = botForId(item.botId) || bot;
+    const who = local || item.player === profile.name ? 'You' : item.player;
+    return `<div class="community-brilliant-row">
+      <span class="community-brilliant-badge"><img src="icons/quality/brilliant.svg" alt="" /></span>
+      <span class="community-row-main"><strong>${esc(who)} played ${esc(item.san)}</strong><span>vs ${esc(itemBot.name)} · ${relativeDate(item.ts)}</span></span>
+      ${botAvatar(itemBot, { size: 'xs' })}
+    </div>`;
+  }
+
+  const recentWinsHTML = recentWins.length
+    ? recentWins.map((game) => {
+        const gameBot = game.bot || bot;
+        const accuracyText = game.review?.playerAccuracy != null ? `${game.review.playerAccuracy.toFixed(0)}%` : '—';
+        return `<button class="community-win-row" data-game-id="${esc(game.id)}" type="button">
+          <span class="result-chip result-good">W</span>
+          ${botAvatar(gameBot, { size: 'sm' })}
+          <span class="community-row-main"><strong>You beat ${esc(gameBot.name)}</strong><span>${esc(timeControlLabel(game))} · ${relativeDate(game.finishedAt || game.createdAt)} · ${accuracyText} accuracy</span></span>
+          <span class="community-chevron">${icon('chevronRight', 14)}</span>
+        </button>`;
+      }).join('')
+    : `<div class="community-empty"><span class="community-empty-mark">${icon('trophy', 19)}</span><div><strong>No wins yet</strong><span>Beat one of the cast and it will appear here.</span></div><button class="btn btn-secondary btn-sm" data-home-action="play" type="button">Play a game</button></div>`;
+
+  const localBrilliantHTML = localBrilliants.length
+    ? localBrilliants.map((item) => brilliantRow(item, true)).join('')
+    : `<div class="community-empty"><span class="community-empty-mark">${icon('sparkle', 19)}</span><div><strong>No brilliant moves yet</strong><span>Play a game and find a sound sacrifice.</span></div></div>`;
 
   root.innerHTML = `
     <div class="home-view">
@@ -261,11 +292,55 @@ export async function mountHome(root, ctx) {
             <span>${accuracy != null ? `${Math.round(accuracy)}% average accuracy` : 'no accuracy data yet'}</span>
           </div>
         </section>
+
+        <section class="card community-card">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Gambit board</span>
+              <h3>Wins and brilliant moments.</h3>
+            </div>
+            <span class="community-count">${recentWins.length} recent win${recentWins.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="community-grid">
+            <section class="community-panel">
+              <div class="community-panel-head">
+                <div><span class="eyebrow">Recent wins</span><h4>Bots you've beaten.</h4></div>
+                <span class="community-panel-mark">${icon('trophy', 16)}</span>
+              </div>
+              <div class="community-list">${recentWinsHTML}</div>
+            </section>
+            <section class="community-panel">
+              <div class="community-panel-head">
+                <div><span class="eyebrow">Brilliant moves</span><h4>Brilliant moves from the board.</h4></div>
+                <span class="community-status" id="brilliantFeedStatus">${localBrilliants.length ? 'From your games' : 'Checking the board…'}</span>
+              </div>
+              <div class="community-list" id="brilliantFeedList">${localBrilliantHTML}</div>
+            </section>
+          </div>
+          <p class="community-note">${icon('info', 12)} Brilliant highlights are public summaries from Gambit games — display name, bot and move only. Imported games and personal progress never leave this device. Sharing can be turned off in Settings.</p>
+        </section>
       </div>
     </div>
   `;
 
   hydrateIcons(root);
+
+  loadBrilliantFeed().then(({ items, error }) => {
+    if (!root.isConnected) return;
+    const list = $('#brilliantFeedList', root);
+    const status = $('#brilliantFeedStatus', root);
+    if (!list || !status) return;
+    if (items.length) {
+      list.innerHTML = items.map((item) => brilliantRow(item)).join('');
+      status.textContent = 'Live board';
+      status.classList.add('is-live');
+    } else if (error) {
+      status.textContent = 'Board offline';
+      status.classList.add('is-offline');
+    } else {
+      status.textContent = localBrilliants.length ? 'From your games' : 'Quiet now';
+    }
+  });
 
   const miniRoot = $('#dailyMiniBoard', root);
   if (miniRoot && dailyPuzzle) {
