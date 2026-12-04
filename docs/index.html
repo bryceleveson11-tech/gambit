@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gambit — Opening your training room</title>
+  <meta name="theme-color" content="#11180f" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #e9f2df;
+      background:
+        radial-gradient(600px 400px at 50% 10%, rgba(118, 171, 84, 0.14), transparent 70%),
+        #11180f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      width: min(560px, 100%);
+      padding: 38px;
+      text-align: center;
+      background: #1a2517;
+      border: 1px solid #34452d;
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      color: #25351d;
+      background: #d9f0c2;
+      border-radius: 18px;
+      font-size: 34px;
+      font-weight: 800;
+    }
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: -1.4px;
+      line-height: 1;
+    }
+    h1 span { color: #b9df94; }
+    p {
+      margin: 12px auto 0;
+      max-width: 430px;
+      color: #9fb59b;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .status {
+      margin-top: 22px;
+      color: #d9f0c2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+    }
+    .spinner {
+      width: 20px;
+      height: 20px;
+      margin: 22px auto 0;
+      border: 2px solid rgba(180, 210, 160, 0.22);
+      border-top-color: #b9df94;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .actions { display: none; margin-top: 22px; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .actions.is-visible { display: flex; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 0 16px;
+      color: #1c2a16;
+      background: #b9df94;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    a.secondary { color: #d9e5d1; background: transparent; border: 1px solid #3d5134; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">♞</div>
+    <h1>gambit<span>.</span></h1>
+    <p>Gambit runs a local Stockfish service behind its web app. Opening the live training room now.</p>
+    <div class="status" id="status">Checking the hosted server…</div>
+    <div class="spinner" id="spinner"></div>
+    <div class="actions" id="actions">
+      <a id="launch" href="https://gambit-bryceleveson11-tech.onrender.com/">Open Gambit</a>
+      <a class="secondary" href="https://render.com/deploy?repo=https://github.com/bryceleveson11-tech/gambit">Deploy the server</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var target = 'https://gambit-bryceleveson11-tech.onrender.com/';
+      var health = target + 'api/health';
+      var status = document.getElementById('status');
+      var spinner = document.getElementById('spinner');
+      var actions = document.getElementById('actions');
+      var launch = document.getElementById('launch');
+      launch.href = target;
+
+      function fail(message) {
+        status.textContent = message;
+        spinner.style.display = 'none';
+        actions.classList.add('is-visible');
+      }
+
+      fetch(health, { cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Server returned ' + response.status);
+          return response.json();
+        })
+        .then(function (payload) {
+          if (!payload || payload.ok !== true) throw new Error('Server is not ready');
+          status.textContent = 'Server ready — opening Gambit…';
+          location.replace(target);
+        })
+        .catch(function () {
+          fail('The live server is still deploying. It will open automatically once Render is ready.');
+        });
+    })();
+  </script>
+</body>
+</html>

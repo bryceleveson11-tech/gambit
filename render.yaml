@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: gambit
+    name: gambit-bryceleveson11-tech
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
