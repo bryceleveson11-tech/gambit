@@ -3,7 +3,7 @@
 These are in-game Deltarune sprites, sourced online from the Deltarune Wiki and
 used as portraits in this personal fan project:
 
-- Hatted Ralsei — https://deltarune.wiki/w/File:Ralsei_overworld.png
+- Ralsei — https://deltarune.wiki/w/File:Ralsei_overworld.png
 - Lancer — https://deltarune.wiki/w/File:Lancer_overworld_static.png
 - Susie — https://deltarune.wiki/w/File:Susie_overworld_static.png
 - Flowery — https://deltarune.wiki/w/File:Flowery_battle_idle.gif

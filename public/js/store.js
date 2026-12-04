@@ -9,10 +9,10 @@ const BOT_TIERS = [
   {
     id: 'ralsei',
     max: 749,
-    name: 'Hatted Ralsei',
+    name: 'Ralsei',
     title: 'The gentle guide',
     variant: 1,
-    image: '/bots/ralsei-hatted.png',
+    image: '/bots/ralsei.png',
     bio: 'A soft-spoken sparring partner who keeps the board tidy and gives you room to learn. He will still punish a loose piece.',
   },
   {
@@ -274,7 +274,7 @@ export function recordPuzzleSolved(mode, puzzleId, { attempts = 1, gaveUp = fals
   return { profile: streakUpdate || profile, attempts };
 }
 
-const LEGACY_BOT_NAMES = new Set(['Pip', 'Nova', 'Milo', 'Sable', 'Kestrel', 'Atlas']);
+const LEGACY_BOT_NAMES = new Set(['Pip', 'Nova', 'Milo', 'Sable', 'Kestrel', 'Atlas', 'Hatted Ralsei']);
 
 export function getGames() {
   const games = read(GAMES_KEY, () => []);

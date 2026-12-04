@@ -19,7 +19,7 @@ is never uploaded or synced between devices.
 ### Play
 
 - **A Deltarune cast.** The adaptive ladder is themed around in-game Deltarune
-  characters: Hatted Ralsei, Lancer, Susie, Flowery, The Roaring Knight and
+  characters: Ralsei, Lancer, Susie, Flowery, The Roaring Knight and
   Kaizo Knight. Their official in-game sprites carry the difficulty from gentle
   sparring to the full-strength engine.
 - **Chess.com presentation.** The board uses the Neo piece set with the official green board theme, and every
