@@ -434,6 +434,14 @@ export function openImportGameModal({ profile = getProfile(), onComplete } = {})
   if (!handle) return;
   const overlay = handle.overlay;
   hydrateIcons(overlay);
+  if (window.GAMBIT_STATIC) {
+    overlay.querySelector('[data-import-tab="chesscom"]')?.remove();
+    overlay.querySelector('[data-import-panel="chesscom"]')?.remove();
+    const depth = overlay.querySelector('#importDepth');
+    if (depth) depth.value = '10';
+    const footnote = overlay.querySelector('.import-footnote');
+    if (footnote) footnote.innerHTML = `${icon('info', 13)} Chess.com archive lookup is available in the Mac app. Upload a PGN here, or choose Quick depth 10 for the browser engine.`;
+  }
   const pgnInput = overlay.querySelector('#importPgn');
   const pgnError = overlay.querySelector('#importPgnError');
   const archiveError = overlay.querySelector('#importArchiveError');
@@ -523,7 +531,7 @@ export function openImportGameModal({ profile = getProfile(), onComplete } = {})
     parseAndStart(pgn, side, { source: 'pgn' });
   });
 
-  loadButton.addEventListener('click', async () => {
+  loadButton?.addEventListener('click', async () => {
     const username = overlay.querySelector('#importUsername').value.trim();
     const monthValue = overlay.querySelector('#importMonth').value;
     const parsedMonth = parseMonthValue(monthValue);
@@ -578,8 +586,8 @@ export function openImportGameModal({ profile = getProfile(), onComplete } = {})
     showError(pgnError, '');
     overlay.querySelector('#importFileName').textContent = '';
   });
-  overlay.querySelector('#importUsername').addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') loadButton.click();
+  overlay.querySelector('#importUsername')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') loadButton?.click();
   });
   return handle;
 }

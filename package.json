@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "check": "node --check server.mjs"
+    "check": "node --check server.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "homepage": "https://github.com/bryceleveson11-tech/gambit",
   "repository": {

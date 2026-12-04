@@ -410,7 +410,7 @@ async function pollEngine() {
   const ready = status?.engine?.ready;
   pill.classList.toggle('is-ready', Boolean(ready));
   pill.classList.toggle('is-error', Boolean(!ready && status?.engine?.error));
-  text.textContent = ready ? 'Stockfish 17' : status?.engine?.error ? 'Engine offline' : 'Engine starting';
+  text.textContent = ready ? (status.engine.name || 'Stockfish') : status?.engine?.error ? 'Engine offline' : 'Engine starting';
   pill.title = status?.engine?.error || (ready ? `${status.engine.name} · ${status.engine.threads} threads` : 'Waiting for Stockfish');
 }
 

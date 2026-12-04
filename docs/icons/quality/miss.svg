@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18" role="img" aria-label="miss">
+<g id="miss">
+<path fill="#000" opacity="0.3" d="M9,.5a9,9,0,1,0,9,9A9,9,0,0,0,9,.5Z"/>
+<path fill="#FF7769" d="M9,0a9,9,0,1,0,9,9A9,9,0,0,0,9,0Z"/>
+<rect x="3" y="7.6666651" width="12" height="2.6666701" rx="0.33333299" fill="#ffffff"/>
+</g>
+</svg>

@@ -1,18 +1,16 @@
 # Gambit
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bryceleveson11-tech/gambit)
+**Live web app:** https://bryceleveson11-tech.github.io/gambit/
 
 **GitHub:** https://github.com/bryceleveson11-tech/gambit
 
-**GitHub Pages launcher:** https://bryceleveson11-tech.github.io/gambit/
+A chess training room: an adaptive bot, live move verdicts, three puzzle modes,
+and a full game review. The public web app runs entirely from GitHub Pages —
+including Stockfish, which runs as WebAssembly inside the browser. There is also
+a local Node build and a native macOS app.
 
-A local chess training room: an adaptive bot, live move verdicts, three puzzle modes, and a full game review. Built as a single-page app with a tiny Node server and a local Stockfish 17 process.
-
-Open it at **http://127.0.0.1:4174** after starting the server.
-
-There is also a **native Gambit.app** on the Desktop. It starts the local
-server if necessary and embeds the app in its own window — Chrome is not
-required.
+The public app needs no account, server, or installation. Player data stays in
+the browser.
 
 ## What is inside
 
@@ -66,8 +64,8 @@ required.
 ### Import a game
 
 - **Upload a PGN** exported from Chess.com (open the game → Share → PGN, or download the PGN file).
-- **Or load a public game by Chess.com username + month.**
-- Choose which side you played, pick an analysis depth (deep reviews default to depth 14; maximum is 16), and let the local Stockfish review every move.
+- **Or load a public game by Chess.com username + month** in the Mac app.
+- Choose which side you played, pick an analysis depth (deep reviews default to depth 14; maximum is 16), and let Stockfish review every move. The GitHub Pages build uses the in-browser engine and defaults to depth 10.
 - Imported reviews use the same classifications, on-board icons, accuracy report, evaluation graph and takeaways as bot games.
 - Imported games **do not change your bot rating**, and there is no daily review limit.
 
@@ -87,27 +85,32 @@ No `npm install` is required. The browser app and server have no npm runtime dep
 
 ### Public web version
 
-The app is a Node service, not a static site: GitHub Pages alone cannot run the
-Stockfish analysis/bot API. The repository includes a `Dockerfile`,
-`render.yaml` and `Procfile` so it can be hosted as a normal web service.
+**https://bryceleveson11-tech.github.io/gambit/**
 
-The easiest path is Render:
+GitHub Pages serves the complete client from `docs/`. Stockfish 19 Lite runs as
+WebAssembly in a Web Worker, so bot games, move grading and game review work
+without a backend. Live puzzles come directly from the Lichess API.
 
-1. Click the **Deploy to Render** button at the top of this README (or open
-   https://render.com/deploy?repo=https://github.com/bryceleveson11-tech/gambit).
-2. Sign in with GitHub and approve the blueprint. The included `render.yaml`
-   creates the `gambit-bryceleveson11-tech` service, configures Docker, the
-   health check, and a small Stockfish process (2 threads, 64 MB hash).
-3. Open the generated `https://…onrender.com` URL. Share that URL with players.
+The public build differs from the local Node server in two places:
 
-Any host that can run the Dockerfile works too. The app still starts the local
-Node/Stockfish service when used from the Mac app; the hosted version is an
-additional public copy of the same web app. Player data stays in each visitor's
-own browser localStorage.
+- Chess.com archive lookup is unavailable; PGN upload still works.
+- Analysis runs in the browser, so deep reviews are slower and import defaults
+  to depth 10. The Mac app keeps the native Stockfish binary and the archive
+  lookup.
 
-Free hosting may spin down after inactivity, so the first load can take longer
-while Stockfish starts. For heavier use, raise `ENGINE_THREADS` / `ENGINE_HASH`
-or use a paid instance.
+To rebuild the checked-in Pages site after changing `public/`:
+
+```bash
+npm run build:pages
+git add docs && git commit -m "Rebuild GitHub Pages app" && git push
+```
+
+GitHub Pages is configured to publish from `main` → `/docs`.
+
+The repository also includes `Dockerfile` and `render.yaml` for running the
+original Node service on any container host. That version keeps the Chess.com
+archive endpoint and native Stockfish. It is optional; the public app does not
+depend on it.
 
 ### Desktop app
 
@@ -136,7 +139,9 @@ The Swift source is `desktop/GambitApp.swift`; the app icon is
 
 ### Engine
 
-The server looks for Stockfish in this order:
+The GitHub Pages build loads `public/vendor/stockfish/stockfish-19-lite-single.js`
+and its WASM binary in a Web Worker. The Mac app and local server use a native
+Stockfish binary, found in this order:
 
 1. `STOCKFISH_PATH`
 2. `bin/stockfish/stockfish-macos-m1-apple-silicon`
@@ -184,11 +189,15 @@ public/
   js/views/photos.js        Photos gallery
   js/store.js               localStorage profile, games, puzzles and ratings
   js/ui.js                  Avatars, modals, toasts, sparklines
+  js/browser-engine.js      Stockfish WASM adapter used by the static build
   js/views/                 Home, Play, Puzzles, Review, Progress
+  vendor/stockfish/         Stockfish 19 Lite JS + WASM (GPLv3)
+  scripts/build-pages.mjs   Builds the static GitHub Pages app into docs/
   desktop/GambitApp.swift   Native macOS shell (WKWebView + server lifecycle)
   desktop/build-app.sh      Builds ~/Desktop/Gambit.app
-  Dockerfile                 Public deployment image (Node + Stockfish)
-  render.yaml                Render web-service blueprint
+  docs/                     Checked-in GitHub Pages build
+  Dockerfile                 Optional Node + Stockfish deployment image
+  render.yaml                Optional Render web-service blueprint
   data/puzzles.json         Curated puzzle library
   pieces/neo/               Chess.com Neo piece set
   icons/quality/            Chess.com move classification icons
@@ -198,7 +207,7 @@ public/
   vendor/chess.js           chess.js 1.4.0 ESM build
 ```
 
-API:
+Local Node API (the GitHub Pages build uses `browser-engine.js` instead):
 
 - `GET /api/status` — engine readiness/queue.
 - `GET /api/puzzle/next?mode=regular|mate|brilliant&rating=...` — a fresh Lichess puzzle, with brilliant candidates engine-validated.
@@ -209,7 +218,9 @@ API:
 
 ## Attribution
 
-- **Stockfish** — GPLv3. This app calls a local Stockfish binary; see https://stockfishchess.org.
+- **Stockfish** — GPLv3. The Mac app calls a local Stockfish binary; the public
+  web app bundles Stockfish.js 19 Lite (see `public/vendor/stockfish/`). Upstream:
+  https://stockfishchess.org and https://github.com/nmrugg/stockfish.js.
 - **chess.js** — BSD-2-Clause, https://github.com/jhlywa/chess.js.
 - **Puzzles** — selected positions adapted from the Lichess open puzzle database (CC0). Brilliant labels are a local heuristic inspired by chess.com, not official chess.com classifications.
 - **Board pieces, board texture, piece sounds and move classification icons** —

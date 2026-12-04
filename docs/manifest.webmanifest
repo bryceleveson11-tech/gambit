@@ -1,0 +1,31 @@
+{
+  "name": "Gambit — Chess Training",
+  "short_name": "Gambit",
+  "description": "Adaptive chess bot, chess.com-style move verdicts, tactical puzzles and full game review.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f4ee",
+  "theme_color": "#202821",
+  "icons": [
+    {
+      "src": "icons/gambit-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/gambit-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/gambit-app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "scope": "./"
+}
