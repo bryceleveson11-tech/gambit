@@ -331,7 +331,16 @@ export async function mountHome(root, ctx) {
     const status = $('#brilliantFeedStatus', root);
     if (!list || !status) return;
     if (items.length) {
-      list.innerHTML = items.map((item) => brilliantRow(item)).join('');
+      const localOnly = localBrilliants.filter((localItem) => !items.some((remoteItem) =>
+        remoteItem.botId === localItem.botId &&
+        remoteItem.san === localItem.san &&
+        remoteItem.player === localItem.player &&
+        Math.abs(remoteItem.ts - localItem.ts) < 6 * 60 * 60 * 1000,
+      ));
+      const merged = [...localOnly.map((item) => ({ ...item, local: true })), ...items]
+        .sort((a, b) => b.ts - a.ts)
+        .slice(0, 6);
+      list.innerHTML = merged.map((item) => brilliantRow(item, Boolean(item.local))).join('');
       status.textContent = 'Live board';
       status.classList.add('is-live');
     } else if (error) {

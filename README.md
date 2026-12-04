@@ -11,8 +11,8 @@ a local Node build and a native macOS app.
 
 The public app needs no account, server, or installation. Player data stays in
 the browser. Every browser/device gets its own independent profile, rating,
-games, puzzle progress, custom pieces, loadouts and photos — nothing is
-uploaded or synced between devices.
+games, puzzle progress, custom pieces, loadouts and photos — personal progress
+is never uploaded or synced between devices.
 
 ## What is inside
 

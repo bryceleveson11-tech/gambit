@@ -618,7 +618,7 @@ export function mountReview(root, ctx) {
       result: pgnResultFor(game),
       date: new Date(game.createdAt || Date.now()),
     });
-    downloadFile(`gambit-${game.bot.name.toLowerCase()}-${new Date(game.finishedAt || Date.now()).toISOString().slice(0, 10)}.pgn`, pgn);
+    downloadFile(`gambit-${game.bot.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${new Date(game.finishedAt || Date.now()).toISOString().slice(0, 10)}.pgn`, pgn);
   });
 
   async function takeReviewPhoto() {
