@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "An adaptive chess coach with live move feedback, tactical puzzles, and game review.",
+  "description": "Gambit \u2014 a local-first chess trainer with adaptive bots, puzzles, game review, custom loadouts and brilliant photos.",
   "engines": {
     "node": ">=20"
   },
@@ -11,5 +11,10 @@
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
     "check": "node --check server.mjs"
+  },
+  "homepage": "https://github.com/bryceleveson11-tech/gambit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bryceleveson11-tech/gambit.git"
   }
 }
