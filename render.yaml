@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: gambit
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
+      - key: ENGINE_THREADS
+        value: "2"
+      - key: ENGINE_HASH
+        value: "64"

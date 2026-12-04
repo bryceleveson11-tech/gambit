@@ -1,0 +1,7 @@
+cache/
+.DS_Store
+node_modules/
+bin/stockfish/
+desktop/build/
+.env
+*.log

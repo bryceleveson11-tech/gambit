@@ -1,0 +1,991 @@
+[
+  {
+    "id": "xtG2r",
+    "mode": "regular",
+    "rating": 786,
+    "title": "The rook lift",
+    "theme": "Skewer",
+    "hint": "Start with a check, then change targets.",
+    "idea": "Ra3+ pushes the white king off the defence of the f3 bishop. After Kd2, the rook simply takes the bishop, leaving Black a clean piece ahead. The check bought the tempo to switch targets.",
+    "lesson": "A check is often a free move that redirects a defender.",
+    "fen": "r7/5k1p/6p1/3Np3/4P3/2K2BPP/8/8 b - - 1 1",
+    "lastMove": "d2c3",
+    "solution": [
+      "a8a3",
+      "c3d2",
+      "a3f3"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Crushing",
+      "Skewer"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "xtG2r",
+      "gameId": "RpJkweOT",
+      "url": "https://lichess.org/RpJkweOT"
+    }
+  },
+  {
+    "id": "uQeBR",
+    "mode": "regular",
+    "rating": 946,
+    "title": "Royal fork",
+    "theme": "Pin & fork",
+    "hint": "One knight move can attack two royal pieces.",
+    "idea": "Nf6+ hits the king and queen at the same time. After Kh8, Nxe8 wins the queen and the attack keeps rolling. The queen had nowhere to hide because the knight came with check.",
+    "lesson": "Before calculating, spot the king and queen sitting a knight’s jump apart.",
+    "fen": "4qrk1/2p2pp1/p2b3p/3N4/3P1PQ1/P2p4/1r3PPP/2RR2K1 w - - 0 1",
+    "lastMove": "b8b2",
+    "solution": [
+      "d5f6",
+      "g8h8",
+      "f6e8"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Middlegame",
+      "Advantage",
+      "Kingside attack",
+      "Pin"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "uQeBR",
+      "gameId": "x7U61MsY",
+      "url": "https://lichess.org/x7U61MsY"
+    }
+  },
+  {
+    "id": "vfzuV",
+    "mode": "regular",
+    "rating": 924,
+    "title": "Skewer the passer",
+    "theme": "Skewer",
+    "hint": "A check on the third rank gives the rook a second target.",
+    "idea": "Rf3+ forces Kd2, and Rxa3 wins the a3 pawn. White’s queenside promotion dream is over; the rook gets back in time.",
+    "lesson": "A skewer works when the king and the prize sit on the same line.",
+    "fen": "8/8/8/4p3/7p/r3k3/p5K1/5R2 w - - 1 1",
+    "lastMove": "f4e3",
+    "solution": [
+      "f1f3",
+      "e3d2",
+      "f3a3",
+      "a2a1q",
+      "a3a1"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Crushing",
+      "Rook endgame",
+      "Skewer"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "vfzuV",
+      "gameId": "5mDmOj6H",
+      "url": "https://lichess.org/5mDmOj6H"
+    }
+  },
+  {
+    "id": "bI49Y",
+    "mode": "regular",
+    "rating": 1341,
+    "title": "Passed pawn rescue",
+    "theme": "Endgame race",
+    "hint": "Deal with the dangerous passer before collecting the reward.",
+    "idea": "Rxh2+ captures the dangerous passed pawn with tempo. When the king moves, Ra2 attacks the black rook and saves the a7 pawn — White wins the race without allowing a new queen.",
+    "lesson": "Checks can buy the time to stop a promotion.",
+    "fen": "8/P6k/r7/3p2p1/3P4/1KP5/7p/7R w - - 1 1",
+    "lastMove": "f6a6",
+    "solution": [
+      "h1h2",
+      "h7g6",
+      "h2a2",
+      "a6a7",
+      "a2a7"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Crushing",
+      "Rook endgame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "bI49Y",
+      "gameId": "uD3Nl9ZZ",
+      "url": "https://lichess.org/uD3Nl9ZZ"
+    }
+  },
+  {
+    "id": "7S2ec",
+    "mode": "regular",
+    "rating": 1471,
+    "title": "Remove the defender",
+    "theme": "Deflection",
+    "hint": "The white queen is defended by a rook. Can you lure that rook away with check?",
+    "idea": "Bxf2+ forces Rxf2, dragging the rook off the c2 queen. Qxc2 wins the queen, and the recaptures leave Black a piece ahead. The sacrifice worked because every move in the line was forced.",
+    "lesson": "Static defenders are vulnerable when you can give a check.",
+    "fen": "2r1k2r/p1qN1ppp/8/2bp1p2/8/8/P1QB1PPP/2R2RK1 b k - 0 1",
+    "lastMove": "e5d7",
+    "solution": [
+      "c5f2",
+      "f1f2",
+      "c7c2",
+      "c1c2",
+      "c8c2"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Middlegame",
+      "Advantage",
+      "Discovered attack"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "7S2ec",
+      "gameId": "VY6l2Q4E",
+      "url": "https://lichess.org/VY6l2Q4E"
+    }
+  },
+  {
+    "id": "sRlNC",
+    "mode": "regular",
+    "rating": 1553,
+    "title": "Keep checking",
+    "theme": "King hunt",
+    "hint": "The first check is not the finish; it pushes the king into a fork.",
+    "idea": "Rxh2+ forces Kg4, then Ne5+ forks king and rook. Black keeps every check forcing and wins the ending with the extra piece.",
+    "lesson": "A forcing check can set up the fork you want on the next move.",
+    "fen": "8/Bp6/4k2p/7R/8/P4nPK/3r3P/8 b - - 1 1",
+    "lastMove": "c5h5",
+    "solution": [
+      "d2h2",
+      "h3g4",
+      "f3e5",
+      "h5e5",
+      "e6e5"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Advantage",
+      "Endgame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "sRlNC",
+      "gameId": "CGgxutd1",
+      "url": "https://lichess.org/CGgxutd1"
+    }
+  },
+  {
+    "id": "HMAev",
+    "mode": "regular",
+    "rating": 1551,
+    "title": "The last shield",
+    "theme": "Pin",
+    "hint": "White has only one pawn shielding the king. Aim at it.",
+    "idea": "Bd6 trains the bishop on g3. White’s g3 only invites Bxg3, tearing open the king and bringing the h4 queen into the attack. The quiet move is stronger than a direct check.",
+    "lesson": "When the king is boxed in, attack the last defenders, not the king.",
+    "fen": "rn3rk1/p4ppp/2p2n2/2b5/N1P4q/1P3B2/PB1P1pPP/R2Q1R1K b - - 1 1",
+    "lastMove": "c3a4",
+    "solution": [
+      "c5d6",
+      "g2g3",
+      "d6g3"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Advantage",
+      "Pin",
+      "Opening"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "HMAev",
+      "gameId": "eEMzIlBF",
+      "url": "https://lichess.org/eEMzIlBF"
+    }
+  },
+  {
+    "id": "WkPIX",
+    "mode": "regular",
+    "rating": 1552,
+    "title": "Trade with purpose",
+    "theme": "Capturing the defender",
+    "hint": "The first capture is about removing a guard, not winning material.",
+    "idea": "Bxc3 removes a key defender, and Qxd4 follows. The queen trade is not an escape: White wins a clean piece in the process.",
+    "lesson": "Every capture should either win material or remove a defender.",
+    "fen": "r1b2rk1/pp3ppp/8/qB1p4/3nP3/2bQ4/PP1B2PP/R3K1NR w KQ - 0 1",
+    "lastMove": "b4c3",
+    "solution": [
+      "d2c3",
+      "a5b5",
+      "d3d4"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Advantage",
+      "Fork",
+      "Opening",
+      "Capturing the defender"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "WkPIX",
+      "gameId": "L5YmfsjZ",
+      "url": "https://lichess.org/L5YmfsjZ"
+    }
+  },
+  {
+    "id": "tZ7hI",
+    "mode": "regular",
+    "rating": 1604,
+    "title": "The trapped queen",
+    "theme": "Trapped piece",
+    "hint": "Attack the queen with a piece she cannot safely capture.",
+    "idea": "Bg5 attacks the queen. If she takes, Qxg5 wins her for a bishop and Black’s position collapses on the light squares.",
+    "lesson": "Look for pieces that are defended more than they are attacking.",
+    "fen": "r2r2k1/p4ppp/1pp1bqn1/3p4/3P1B2/2PB1P2/PR1Q2PP/4R1K1 w - - 1 1",
+    "lastMove": "e7g6",
+    "solution": [
+      "f4g5",
+      "f6g5",
+      "d2g5"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Trapped piece",
+      "Advantage",
+      "Middlegame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "tZ7hI",
+      "gameId": "Xj3VASqD",
+      "url": "https://lichess.org/Xj3VASqD"
+    }
+  },
+  {
+    "id": "RgOM9",
+    "mode": "regular",
+    "rating": 1607,
+    "title": "Every tempo counts",
+    "theme": "Pawn endgame",
+    "hint": "The king is too far away. Run, but choose the exact order.",
+    "idea": "e5! puts the pawns on the right foot. White promotes first because each step forces Black to spend a tempo, while the black king never arrives in time.",
+    "lesson": "In pawn races, count tempos, not pawns.",
+    "fen": "8/8/7p/3p1K1P/3kP3/8/8/8 w - - 0 1",
+    "lastMove": "d6d5",
+    "solution": [
+      "e4e5",
+      "d4c5",
+      "e5e6",
+      "d5d4",
+      "e6e7"
+    ],
+    "mateIn": null,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Advanced pawn",
+      "Crushing",
+      "Quiet move"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "RgOM9",
+      "gameId": "WBc97zMl",
+      "url": "https://lichess.org/WBc97zMl"
+    }
+  },
+  {
+    "id": "PkZnu",
+    "mode": "mate",
+    "rating": 655,
+    "title": "The quiet finish",
+    "theme": "Mate in 1",
+    "hint": "A rook lift, not a queen check.",
+    "idea": "Rg3# closes the net. The rook covers the g-file and every flight square is already controlled.",
+    "lesson": "The final move of a mating net is often quiet.",
+    "fen": "8/p5k1/4p1p1/1pP2nK1/1P3P2/2r4P/PN4P1/6R1 b - - 0 1",
+    "lastMove": "b3b4",
+    "solution": [
+      "c3g3"
+    ],
+    "mateIn": 1,
+    "autoFinish": false,
+    "tags": [
+      "Mate in 1",
+      "Endgame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "PkZnu",
+      "gameId": "J2TrIytu",
+      "url": "https://lichess.org/J2TrIytu"
+    }
+  },
+  {
+    "id": "glAZn",
+    "mode": "mate",
+    "rating": 658,
+    "title": "Queen invasion",
+    "theme": "Mate in 1",
+    "hint": "The knight already covers the escape square.",
+    "idea": "Qxh7# is a classic bishop-and-queen finish. The bishop controls the diagonal and the knight on g5 removes the king’s last flight square.",
+    "lesson": "Mating patterns are built from controlled squares, not just checks.",
+    "fen": "r4rk1/2q2ppp/2p1p3/1p4Nb/2pP4/2P4P/PPQ2PP1/R3R1K1 w - - 1 1",
+    "lastMove": "e8g8",
+    "solution": [
+      "c2h7"
+    ],
+    "mateIn": 1,
+    "autoFinish": false,
+    "tags": [
+      "Middlegame",
+      "Mate in 1",
+      "Kingside attack"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "glAZn",
+      "gameId": "8WMtKVlc",
+      "url": "https://lichess.org/8WMtKVlc"
+    }
+  },
+  {
+    "id": "KTO77",
+    "mode": "mate",
+    "rating": 706,
+    "title": "Elevator mate",
+    "theme": "Mate in 2",
+    "hint": "Force a rook block, then take it.",
+    "idea": "Rf8+ forces Re8, then Rxe8#. The black rook had to step into the line, but blocking did not save the king.",
+    "lesson": "A forced block can create the very target you need.",
+    "fen": "2K5/2P5/2k5/8/4R2P/6P1/5r2/8 b - - 0 1",
+    "lastMove": "h2h4",
+    "solution": [
+      "f2f8",
+      "e4e8",
+      "f8e8"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Rook endgame",
+      "Endgame",
+      "Mate in 2"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "KTO77",
+      "gameId": "hBNKHtIc",
+      "url": "https://lichess.org/hBNKHtIc"
+    }
+  },
+  {
+    "id": "8u53q",
+    "mode": "mate",
+    "rating": 729,
+    "title": "The open file",
+    "theme": "Mate in 2",
+    "hint": "The queen covers e8; use the rook on the d-file.",
+    "idea": "Rd1+ forces Re1, and Rxe1# is inevitable. The defender cannot leave the back rank without allowing immediate mate.",
+    "lesson": "A deflection is not always about material — sometimes it is about one square.",
+    "fen": "3rRQ2/1pq2p1k/p5pp/2p5/P6P/2P5/1P3PP1/6K1 b - - 1 1",
+    "lastMove": "e1e8",
+    "solution": [
+      "d8d1",
+      "e8e1",
+      "d1e1"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Mate in 2"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "8u53q",
+      "gameId": "cUAhI7mk",
+      "url": "https://lichess.org/cUAhI7mk"
+    }
+  },
+  {
+    "id": "BhMxR",
+    "mode": "mate",
+    "rating": 787,
+    "title": "Opening punishment",
+    "theme": "Mate in 1",
+    "hint": "The bishop on h5 is watching f7.",
+    "idea": "Qf7# is mate because the bishop on h5 guards the escape and the black king has no defenders left. The opening trap is complete.",
+    "lesson": "When the f7 square is weak, the queen often arrives with check.",
+    "fen": "r1bq1knr/pp1nb1pp/2p5/7B/4P3/1Qp5/PP3PPP/RNB1K1NR w KQ - 1 1",
+    "lastMove": "b8d7",
+    "solution": [
+      "b3f7"
+    ],
+    "mateIn": 1,
+    "autoFinish": false,
+    "tags": [
+      "Mate in 1",
+      "Opening"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "BhMxR",
+      "gameId": "jRQRobyK",
+      "url": "https://lichess.org/jRQRobyK"
+    }
+  },
+  {
+    "id": "on01G",
+    "mode": "mate",
+    "rating": 878,
+    "title": "Queen first",
+    "theme": "Mate in 2",
+    "hint": "The queen can take f7 with check.",
+    "idea": "Qxf7+ forces Kh8, then Qxg7#. The king is trapped behind its own pawns and the rook cuts off the seventh rank.",
+    "lesson": "Start with the move that makes the king walk into your net.",
+    "fen": "3r2k1/R4pp1/3p3p/ppq5/5Q2/5P1P/PP3P1K/8 w - - 1 1",
+    "lastMove": "d5c5",
+    "solution": [
+      "f4f7",
+      "g8h8",
+      "f7g7"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Mate in 2"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "on01G",
+      "gameId": "PmZkDTZo",
+      "url": "https://lichess.org/PmZkDTZo"
+    }
+  },
+  {
+    "id": "fIFxY",
+    "mode": "mate",
+    "rating": 947,
+    "title": "The king is naked",
+    "theme": "Mate in 2",
+    "hint": "Check the king and keep it on the back rank.",
+    "idea": "Qg7+ forces Ke8, then Qe7#. The bishop on f6 covers the last flight square and White’s queen finishes the box.",
+    "lesson": "When every escape is covered, a quiet-looking queen move can be mate.",
+    "fen": "1r3r1Q/p4k2/4pBp1/q1pp4/3P4/1P5P/P1P2K2/R7 w - - 1 1",
+    "lastMove": "g8f7",
+    "solution": [
+      "h8g7",
+      "f7e8",
+      "g7e7"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Endgame",
+      "Mate in 2"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "fIFxY",
+      "gameId": "zc7z48bY",
+      "url": "https://lichess.org/zc7z48bY"
+    }
+  },
+  {
+    "id": "D9I20",
+    "mode": "mate",
+    "rating": 1352,
+    "title": "A queen on the rim",
+    "theme": "Mate in 2",
+    "hint": "Start with check and follow the king.",
+    "idea": "Qg4+ forces the king to h2, then Qg2#. The h-file was a trap, not an escape, and the queen enjoys the support of her pieces.",
+    "lesson": "Calculate the king’s exact route before choosing the first check.",
+    "fen": "3r4/p1pq1p1k/2p2Q1p/4P3/8/2N2N1b/PPP2P2/3R2K1 b - - 1 1",
+    "lastMove": "a1d1",
+    "solution": [
+      "d7g4",
+      "g1h2",
+      "g4g2"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Mate in 2",
+      "Middlegame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "D9I20",
+      "gameId": "6ii6GpjT",
+      "url": "https://lichess.org/6ii6GpjT"
+    }
+  },
+  {
+    "id": "GsNrP",
+    "mode": "mate",
+    "rating": 1385,
+    "title": "Clear the road",
+    "theme": "Mate in 2",
+    "hint": "Take the defender with check, and the f1 rook is next.",
+    "idea": "Rxg3+ forces fxg3, opening the f-file. Rxf1# then lands on the vacated file with support from the queen on h3.",
+    "lesson": "A capture can be a clearance move even when it loses material.",
+    "fen": "5r1k/p3R1pp/6r1/8/3N4/2P3Pq/PP1R1P2/5QK1 b - - 1 1",
+    "lastMove": "d3f1",
+    "solution": [
+      "g6g3",
+      "f2g3",
+      "f8f1"
+    ],
+    "mateIn": 2,
+    "autoFinish": false,
+    "tags": [
+      "Mate in 2",
+      "Middlegame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "GsNrP",
+      "gameId": "hPvUmWEe",
+      "url": "https://lichess.org/hPvUmWEe"
+    }
+  },
+  {
+    "id": "Hvq9N",
+    "mode": "mate",
+    "rating": 1406,
+    "title": "Hunt the king",
+    "theme": "Mate in 3",
+    "hint": "Every move is check. The queen can pick off f7.",
+    "idea": "Qe7+ Kg8 Qxf7+ Kh7 Qxg7#. The queen never lets the king settle, and the bishop and pawns cover the escape squares.",
+    "lesson": "A king hunt works when every check narrows the box.",
+    "fen": "r4k1r/1p1R1bb1/6p1/1B5p/p5qP/2P5/PP2Q1P1/1K6 w - - 0 1",
+    "lastMove": "e6f7",
+    "solution": [
+      "e2e7",
+      "f8g8",
+      "e7f7",
+      "g8h7",
+      "f7g7"
+    ],
+    "mateIn": 3,
+    "autoFinish": false,
+    "tags": [
+      "Exposed king",
+      "Middlegame",
+      "Mate in 3"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "Hvq9N",
+      "gameId": "pU0W3Wzw",
+      "url": "https://lichess.org/pU0W3Wzw"
+    }
+  },
+  {
+    "id": "OyIcO",
+    "mode": "mate",
+    "rating": 1440,
+    "title": "Discovered royalty",
+    "theme": "Mate in 3",
+    "hint": "The knight check opens the rook’s path.",
+    "idea": "Nh6+ Kh8 Rxf8+ Rg8 Rxg8#. The rook pair’s coordination is the whole point — the knight check merely opens the door.",
+    "lesson": "Look at the pieces behind your checking piece, not just the checker.",
+    "fen": "5nk1/6rp/p7/1ppP1N2/2P5/8/2q3PP/5RK1 w - - 0 1",
+    "lastMove": "a7g7",
+    "solution": [
+      "f5h6",
+      "g8h8",
+      "f1f8",
+      "g7g8",
+      "f8g8"
+    ],
+    "mateIn": 3,
+    "autoFinish": false,
+    "tags": [
+      "Deflection",
+      "Endgame",
+      "Mate in 3",
+      "Discovered attack"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "OyIcO",
+      "gameId": "kyLRMxqH",
+      "url": "https://lichess.org/kyLRMxqH"
+    }
+  },
+  {
+    "id": "z87zz",
+    "mode": "mate",
+    "rating": 1455,
+    "title": "Queen sacrifice, back rank",
+    "theme": "Mate in 3",
+    "hint": "Give the queen to open the d-file.",
+    "idea": "Qxf7+ Rxf7 Rd8+ Rf8 Rfxf8#. The queen sacrifice clears the eighth rank for the rooks and turns two defenders into spectators.",
+    "lesson": "A back-rank mate is often set up by removing a defender with check.",
+    "fen": "r1b2rk1/qp3ppp/p1p5/8/2P1P3/2N1n1P1/PP3QBP/3R1R1K w - - 1 1",
+    "lastMove": "c5a7",
+    "solution": [
+      "f2f7",
+      "f8f7",
+      "d1d8",
+      "f7f8",
+      "f1f8"
+    ],
+    "mateIn": 3,
+    "autoFinish": false,
+    "tags": [
+      "Middlegame",
+      "Mate in 3",
+      "Sacrifice",
+      "Kingside attack"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "z87zz",
+      "gameId": "6R1QPtSt",
+      "url": "https://lichess.org/6R1QPtSt"
+    }
+  },
+  {
+    "id": "tRhFe",
+    "mode": "brilliant",
+    "rating": 1396,
+    "title": "Rook on the rim",
+    "theme": "Brilliant sacrifice",
+    "hint": "A rook sacrifice on f8 leaves the h-file open.",
+    "idea": "Rf8+!! Kxf8 Qh8#. The point is not the material; it is the box the king cannot leave. The rook gave its life to close the last door.",
+    "lesson": "Before sacrificing, make sure the opponent has no choice but to accept.",
+    "fen": "6k1/pp2r1p1/3qP3/2p5/P2n3Q/3P1R1B/1P6/6K1 w - - 1 1",
+    "lastMove": "c2d4",
+    "solution": [
+      "f3f8",
+      "g8f8",
+      "h4h8"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Attraction",
+      "Sacrifice",
+      "Endgame",
+      "Mate in 2"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "tRhFe",
+      "gameId": "tcfy6p6q",
+      "url": "https://lichess.org/tcfy6p6q"
+    }
+  },
+  {
+    "id": "H1KdS",
+    "mode": "brilliant",
+    "rating": 1423,
+    "title": "Second-rank clearance",
+    "theme": "Brilliant sacrifice",
+    "hint": "Offer the queen to clear the second rank.",
+    "idea": "Qxf2+!! forces Rxf2, then Rxe1+ Rf1 Rexf1#. The queen sacrifice turns two rooks into a mating net and the king cannot escape.",
+    "lesson": "The value of a sacrifice is measured in mating squares, not material.",
+    "fen": "5r1k/1p5p/2p2q2/p3r1p1/6Q1/2P5/PP2RPPP/4R1K1 b - - 1 1",
+    "lastMove": "h5g4",
+    "solution": [
+      "f6f2",
+      "e2f2",
+      "e5e1",
+      "f2f1",
+      "e1f1"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Endgame",
+      "Mate in 3",
+      "Sacrifice"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "H1KdS",
+      "gameId": "IboHKly5",
+      "url": "https://lichess.org/IboHKly5"
+    }
+  },
+  {
+    "id": "xGe3Y",
+    "mode": "brilliant",
+    "rating": 1449,
+    "title": "The bishop’s invitation",
+    "theme": "Brilliant sacrifice",
+    "hint": "A bishop can be offered to pull the king out of bed.",
+    "idea": "Bxg2+!! sacrifices the bishop to drag the king to g2. Qg3+ then Kh1 Qxh3# — the king is checkmated in the open. Material never matters because the attack is forced.",
+    "lesson": "When every check is forced, material is irrelevant.",
+    "fen": "r3k3/2qp1pp1/p1b1p2r/1pb2P2/7p/PBB4P/1PPN2P1/R2Q1R1K b q - 0 1",
+    "lastMove": "f4f5",
+    "solution": [
+      "c6g2",
+      "h1g2",
+      "c7g3",
+      "g2h1",
+      "g3h3"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Middlegame",
+      "Attraction",
+      "Mate in 3"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "xGe3Y",
+      "gameId": "G3hQ3zmb",
+      "url": "https://lichess.org/G3hQ3zmb"
+    }
+  },
+  {
+    "id": "A3zWZ",
+    "mode": "brilliant",
+    "rating": 1436,
+    "title": "A queen for a king",
+    "theme": "Brilliant sacrifice",
+    "hint": "Give the queen, but make sure the rook and pawn finish the job.",
+    "idea": "Qg7+!! forces a capture, then hxg7+ and Rh8#. The queen sacrifice opens a highway to h8 and the king has no escape square.",
+    "lesson": "The best sacrifice is one whose follow-up is forced.",
+    "fen": "r3nr1k/4R3/p4q1P/1p2p1Q1/6P1/P2P4/1P5R/4K3 w - - 1 1",
+    "lastMove": "e6f6",
+    "solution": [
+      "g5g7",
+      "e8g7",
+      "h6g7",
+      "h8g8",
+      "h2h8"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Exposed king",
+      "Advanced pawn",
+      "Middlegame",
+      "Discovered check"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "A3zWZ",
+      "gameId": "hWAWuW0H",
+      "url": "https://lichess.org/hWAWuW0H"
+    }
+  },
+  {
+    "id": "tHu08",
+    "mode": "brilliant",
+    "rating": 1439,
+    "title": "Smothered mate",
+    "theme": "Brilliant sacrifice",
+    "hint": "Give up the rook to make f7 a mating square.",
+    "idea": "Rg8+!! Rxg8 Nxf7#. The captured rook creates a smothered mate pattern; the knight delivers the final blow while every escape square is blocked.",
+    "lesson": "Learn the smothered-mate pattern — the knight does the quiet work.",
+    "fen": "r4r1k/1b3p1p/3b1P1N/p5R1/1pnp2P1/1R5P/P1Pp4/2B2K2 w - - 0 1",
+    "lastMove": "d3d2",
+    "solution": [
+      "g5g8",
+      "f8g8",
+      "h6f7"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Mate in 2",
+      "Middlegame",
+      "Sacrifice"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "tHu08",
+      "gameId": "pawFAVpK",
+      "url": "https://lichess.org/pawFAVpK"
+    }
+  },
+  {
+    "id": "za8xE",
+    "mode": "brilliant",
+    "rating": 1477,
+    "title": "The back-rank key",
+    "theme": "Brilliant sacrifice",
+    "hint": "The white king has no escape on the first rank.",
+    "idea": "Rh1+!! deflects the king to h1, then Rxf1#. The second rook finishes on the now-undefended back rank. Every white piece is too far away to help.",
+    "lesson": "A sacrifice can be simply a way to remove a defender from a line.",
+    "fen": "7r/R3pk2/3p1p2/2pP1Pp1/4P1n1/2Q5/6P1/1r3BK1 b - - 1 1",
+    "lastMove": "e2f1",
+    "solution": [
+      "h8h1",
+      "g1h1",
+      "b1f1"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Attraction",
+      "Sacrifice",
+      "Endgame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "za8xE",
+      "gameId": "IVNXNCO7",
+      "url": "https://lichess.org/IVNXNCO7"
+    }
+  },
+  {
+    "id": "pqtXh",
+    "mode": "brilliant",
+    "rating": 1467,
+    "title": "Queen for a better queen",
+    "theme": "Brilliant sacrifice",
+    "hint": "Trade queens on d5; the knight check wins the black queen back.",
+    "idea": "Qxd5!! Qxd5 Nxf6+ wins the queen back with check, and Nxd5 leaves White a piece up. A calculated queen trade, not a bluff.",
+    "lesson": "A sacrifice does not have to be a mate — it can simply win more later.",
+    "fen": "8/2p4k/p4p1p/1p1n1qp1/2nP1pN1/P1P2Q1P/P5P1/4B1K1 w - - 1 1",
+    "lastMove": "a5c4",
+    "solution": [
+      "f3d5",
+      "f5d5",
+      "g4f6",
+      "h7g6",
+      "f6d5"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Endgame",
+      "Advantage",
+      "Attraction"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "pqtXh",
+      "gameId": "SdpII4Rc",
+      "url": "https://lichess.org/SdpII4Rc"
+    }
+  },
+  {
+    "id": "U87Ck",
+    "mode": "brilliant",
+    "rating": 1475,
+    "title": "Break the blockade",
+    "theme": "Brilliant sacrifice",
+    "hint": "The knight is the barrier holding the pawns back.",
+    "idea": "Nxg5!! removes the blockade. If fxg5, f6 and the pawn avalanche decides; if Black declines, the knight keeps collecting material. The sacrifice is a means of converting a space advantage.",
+    "lesson": "Sometimes the strongest piece to sac is the one holding the opponent together.",
+    "fen": "8/2b5/1k1p1p2/2pPpPp1/1pP1K1Pp/1P1P1N1P/8/8 w - - 1 1",
+    "lastMove": "b7b6",
+    "solution": [
+      "f3g5",
+      "f6g5",
+      "f5f6"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Crushing",
+      "Sacrifice",
+      "Endgame"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "U87Ck",
+      "gameId": "QFLGSzz6",
+      "url": "https://lichess.org/QFLGSzz6"
+    }
+  },
+  {
+    "id": "puSAY",
+    "mode": "brilliant",
+    "rating": 1524,
+    "title": "The rook hook",
+    "theme": "Brilliant sacrifice",
+    "hint": "Lure the king to h6, where the knight has a fork.",
+    "idea": "Rh6+!! Kxh6 Nxf5+ Kg6 Nxe7+ wins the bishop. The rook sacrifice buys a fork that leaves Black with too many loose pieces.",
+    "lesson": "A check can force the king onto the exact square your knight needs.",
+    "fen": "8/pp2r3/2p3k1/3p1bp1/8/2P2PN1/PP3KP1/7R w - - 1 1",
+    "lastMove": "e6e7",
+    "solution": [
+      "h1h6",
+      "g6h6",
+      "g3f5",
+      "h6g6",
+      "f5e7"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Deflection",
+      "Endgame",
+      "Crushing",
+      "Attraction"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "puSAY",
+      "gameId": "pLUTDWsB",
+      "url": "https://lichess.org/pLUTDWsB"
+    }
+  },
+  {
+    "id": "Zk613",
+    "mode": "brilliant",
+    "rating": 1773,
+    "title": "Exchange sacrifice",
+    "theme": "Brilliant sacrifice",
+    "hint": "A rook for a knight is fine if the knight comes back with interest.",
+    "idea": "Rxc6!! removes a defender. Rxc6 is forced, and Ne5+ forks king and rook. The temporary material deficit is repaid with interest and Black’s position falls apart.",
+    "lesson": "Material is only a means to an end; activity and king safety matter too.",
+    "fen": "r7/2p2k2/ppn1Rr1p/3n2p1/5p2/2P2N1P/P1PB2P1/4R1K1 w - - 1 1",
+    "lastMove": "g8f7",
+    "solution": [
+      "e6c6",
+      "f6c6",
+      "f3e5",
+      "f7f6",
+      "e5c6"
+    ],
+    "mateIn": null,
+    "autoFinish": true,
+    "tags": [
+      "Exposed king",
+      "Middlegame",
+      "Advantage",
+      "Attraction"
+    ],
+    "source": {
+      "name": "Lichess puzzle database",
+      "id": "Zk613",
+      "gameId": "xYB7VCJK",
+      "url": "https://lichess.org/xYB7VCJK"
+    }
+  }
+]
