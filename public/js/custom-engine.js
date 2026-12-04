@@ -113,6 +113,10 @@ export class CustomGame {
     return this.findKings(color)[0] ?? -1;
   }
 
+  pieceCount(color) {
+    return this.board.reduce((count, piece) => count + (piece && piece.color === color ? 1 : 0), 0);
+  }
+
   isStraightTarget(dx, dy) {
     return isStraight(dx, dy);
   }
@@ -291,7 +295,12 @@ export class CustomGame {
         const kings = test
           .map((entry, index) => (entry && entry.color === this.turn && entry.type === 'k' ? index : -1))
           .filter((index) => index >= 0);
-        if (!kings.length) continue;
+        // A kingless side is never in check, so every pseudo-legal move is
+        // legal. It still loses when its final piece is captured.
+        if (!kings.length) {
+          legal.push(move);
+          continue;
+        }
         const temp = new CustomGame(test, oppositeColor(this.turn), this.definitions);
         const stillSafe = kings.every((king) => !temp.isAttacked(king, oppositeColor(this.turn)));
         if (stillSafe) legal.push(move);
@@ -314,15 +323,18 @@ export class CustomGame {
     this.#applyOnBoard(this.board, chosen);
     this.lastMove = { from: chosen.from, to: chosen.to, piece: chosen.piece };
     this.turn = oppositeColor(this.turn);
-    const check = this.inCheck(this.turn);
-    const mate = this.legalMoves().length === 0 && check;
-    const stalemate = this.legalMoves().length === 0 && !check;
+    const eliminated = this.pieceCount(this.turn) === 0;
+    const check = !eliminated && this.inCheck(this.turn);
+    const replies = eliminated ? [] : this.legalMoves();
+    const mate = !eliminated && replies.length === 0 && check;
+    const stalemate = !eliminated && replies.length === 0 && !check;
     const notation = `${label} ${squareName(chosen.from)}${capture ? 'x' : '-'}${squareName(chosen.to)}${chosen.promotion ? '=Q' : ''}${mate ? '#' : check ? '+' : ''}`;
     const record = {
       ...chosen,
       notation,
       check,
       mate,
+      eliminated,
       stalemate,
       color: movingPiece.color,
       pieceName: movingPiece.type === 'c' ? this.definitions[movingPiece.customId]?.name || 'Custom' : PIECE_LETTERS[movingPiece.type],
@@ -342,6 +354,21 @@ export class CustomGame {
   }
 
   status() {
+    const whitePieces = this.pieceCount('w');
+    const blackPieces = this.pieceCount('b');
+    if (!whitePieces || !blackPieces) {
+      if (!whitePieces && !blackPieces) {
+        return { over: true, type: 'elimination', winner: null, text: 'Both armies are gone — draw' };
+      }
+      const winner = whitePieces ? 'w' : 'b';
+      const loser = oppositeColor(winner);
+      return {
+        over: true,
+        type: 'elimination',
+        winner,
+        text: `${winner === 'w' ? 'White' : 'Black'} wins — ${loser === 'w' ? 'White' : 'Black'} has no pieces left`,
+      };
+    }
     const check = this.inCheck(this.turn);
     const legal = this.legalMoves();
     if (legal.length === 0) {
@@ -407,22 +434,18 @@ export function chooseBotMove(game) {
 }
 
 export function validatePosition(board, turn, definitions) {
-  const whiteKings = board.filter((piece) => piece && piece.color === 'w' && piece.type === 'k').length;
-  const blackKings = board.filter((piece) => piece && piece.color === 'b' && piece.type === 'k').length;
-  if (whiteKings < 1 || blackKings < 1) {
-    return { ok: false, error: 'Each side needs at least one king to start a match.' };
+  const whitePieces = board.filter((piece) => piece && piece.color === 'w').length;
+  const blackPieces = board.filter((piece) => piece && piece.color === 'b').length;
+  if (!whitePieces || !blackPieces) {
+    return { ok: false, error: 'Each side needs at least one piece to start a match.' };
   }
   if (board.some((piece) => piece?.type === 'c' && !definitions?.[piece.customId])) {
     return { ok: false, error: 'This board uses a custom piece that no longer exists. Remove it or recreate the piece.' };
   }
   const game = new CustomGame(board, turn, definitions);
-  const movingKings = game.findKings(turn);
   const otherKings = game.findKings(oppositeColor(turn));
   if (otherKings.some((king) => game.isAttacked(king, turn))) {
     return { ok: false, error: 'The side that is not to move cannot already be in check.' };
-  }
-  if (!movingKings.length) {
-    return { ok: false, error: 'The side to move needs a king.' };
   }
   if (game.legalMoves().length === 0) {
     return {

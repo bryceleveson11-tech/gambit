@@ -487,7 +487,7 @@ export function mountCustom(root) {
           <div>
             <span class="eyebrow">Custom games</span>
             <h2>Build the board you want to play.</h2>
-            <p>Place any pieces, invent new ones, and start a match. Each side needs at least one king, and the starting position cannot already be checkmate.</p>
+            <p>Place any pieces, invent new ones, and start a match. A side with a king can be checkmated; a side without one loses when its last piece is captured.</p>
           </div>
           <span class="custom-rule-badge">${icon('palette', 15)} Custom rules</span>
         </div>
@@ -556,7 +556,7 @@ export function mountCustom(root) {
               </div>
               <div class="import-error" id="customSetupError" ${setupError ? '' : 'hidden'}>${esc(setupError)}</div>
               <button class="btn btn-primary btn-full" id="startCustomMatch" type="button">${icon('swords', 16)} Start custom match</button>
-              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant; pawns promote to queens. Stockfish review is not available for custom pieces.</p>
+              <p class="custom-hint">Custom matches use simplified rules: no castling or en passant; pawns promote to queens. A kingless side is never in check and loses when its last piece is captured. Stockfish review is not available for custom pieces.</p>
             </section>
 
             <section class="card custom-pieces-card">
@@ -786,6 +786,13 @@ export function mountCustom(root) {
     const checkSquare = status.type === 'check' ? game.findKing(game.turn) : -1;
     const defs = definitions();
     const turnLabel = game.turn === 'w' ? 'White' : 'Black';
+    const whiteKingless = !game.findKings('w').length;
+    const blackKingless = !game.findKings('b').length;
+    const rulesNote = whiteKingless && blackKingless
+      ? 'Kingless battle — capture every enemy piece to win.'
+      : whiteKingless || blackKingless
+        ? 'Custom rules. A kingless side loses when its last piece is captured.'
+        : 'Custom rules. Checkmate wins the game.';
     const opponentLabel = opponent === 'bot' ? 'Simple bot' : 'Local two-player';
     const playerLabel = playerColor === 'w' ? 'White' : 'Black';
     const moveRows = game.history.length
@@ -803,7 +810,7 @@ export function mountCustom(root) {
           <div>
             <span class="eyebrow">Custom match · ${esc(opponentLabel)}</span>
             <h2>${playerLabel === 'White' ? 'You play White' : 'You play Black'}</h2>
-            <p>Custom rules. No Stockfish review or rating changes in this match.</p>
+            <p>${rulesNote} No Stockfish review or rating changes.</p>
           </div>
           <div class="custom-match-actions">
             <button class="btn btn-ghost btn-sm" id="editCustomSetup" type="button">${icon('settings', 15)} Edit setup</button>
@@ -915,7 +922,7 @@ export function mountCustom(root) {
     if (!record) return;
     selected = null;
     legalTargets = new Map();
-    if (record.mate) {
+    if (record.mate || record.eliminated) {
       playSound(record.color === playerColor ? 'win' : 'loss', soundEnabled());
     } else if (record.captured) {
       playSound('capture', soundEnabled());
@@ -945,7 +952,7 @@ export function mountCustom(root) {
       if (move) {
         const record = game.makeMove(move);
         if (record) {
-          if (record.mate) playSound(record.color === playerColor ? 'win' : 'loss', soundEnabled());
+          if (record.mate || record.eliminated) playSound(record.color === playerColor ? 'win' : 'loss', soundEnabled());
           else if (record.captured) playSound('capture', soundEnabled());
           else playSound('move', soundEnabled());
           if (record.check && !record.mate) {

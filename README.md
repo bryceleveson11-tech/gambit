@@ -41,7 +41,7 @@ the browser.
 
 - Open **Custom** in the sidebar to build any starting position with the standard pieces or your own inventions.
 - The board editor supports placing individual pieces, clearing squares, quick presets, and saving/loading loadouts.
-- Each side needs at least one king. A loadout cannot start with the side to move already checkmated (or the other side already in check).
+- Kings are optional. A side with a king can win by checkmate; a side without one is never in check and loses when its last piece is captured. Loadouts need at least one piece per side and cannot start with the side to move already checkmated (or the other side already in check).
 - Create custom pieces with two uploaded sprites (light and dark), a paintable attack pattern, an optional jump-over-pieces rule, and a bot value.
 - Sprites larger than the 192 px tile are shrunk automatically. Small sprites can be enlarged to fill the tile. A **Remove background** option flood-fills a solid background colour from the edges and makes it transparent.
 - Custom matches use a small local custom-rules engine: no castling, no en passant, pawns promote to queens, and no Stockfish review or rating changes.
